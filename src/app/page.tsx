@@ -20,7 +20,7 @@ export default function LandingPage() {
             </div>
             
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight mb-8 text-slate-900">
-              Get Your Resume Reviewed <span className="text-blue-600 italic">Instantly</span>
+              Build an ATS-Friendly Resume That Gets You <span className="text-blue-600 italic">Noticed</span>
             </h1>
             
             <div className="flex flex-col sm:flex-row items-center gap-4 mb-12">
@@ -401,33 +401,26 @@ export default function LandingPage() {
       </section>
 
       {/* About Intellico Section */}
-      <section className="py-24 px-4 bg-white border-t border-slate-100 relative overflow-hidden">
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100 mb-6">
-            <Cpu className="w-3.5 h-3.5 animate-pulse" /> About Intellico
+      <section className="py-20 md:py-28 px-6 sm:px-10 bg-[#05004c] text-white relative overflow-hidden">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          {/* Logo */}
+          <div className="flex items-center justify-center">
+            <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight font-display select-none">
+              <span className="text-white">Intellic</span>
+              <span className="text-[#FF9900]">o</span>
+            </h2>
           </div>
-          <h2 className="text-4xl font-extrabold text-slate-900 tracking-tight mb-6">
-            The End-to-End <span className="text-blue-600">AI-Powered</span> Resume Builder
-          </h2>
-          <p className="text-slate-600 text-lg leading-relaxed mb-8">
-            At Intellico, we believe that job searching shouldn't be held back by formatting rules and writer's block. We build tools that integrate state-of-the-art LLMs (GPT-4o-mini & Gemini) with professional resume writing expertise. Our platform parses your existing credentials, structures them into clean, ATS-compliant formats, and tailors every bullet point to hit target job keywords.
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-2xl mx-auto">
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
-              <div className="text-2xl font-bold text-slate-900">99.4%</div>
-              <div className="text-xs text-slate-500 mt-1">ATS Pass Rate</div>
-            </div>
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
-              <div className="text-2xl font-bold text-slate-900">42%</div>
-              <div className="text-xs text-slate-500 mt-1">Avg. Interview Increase</div>
-            </div>
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 col-span-2 md:col-span-1">
-              <div className="text-2xl font-bold text-slate-900">10k+</div>
-              <div className="text-xs text-slate-500 mt-1">Resumes Created</div>
-            </div>
+
+          {/* Description */}
+          <div className="flex flex-col items-center text-center max-w-xl mx-auto">
+            <h3 className="text-base sm:text-lg md:text-xl font-semibold text-white tracking-normal mb-3">
+              The End-to-End AI-Powered Resume Builder
+            </h3>
+            <p className="text-slate-200 text-xs sm:text-sm md:text-[15px] leading-relaxed">
+              At Intellico, we believe that job searching shouldn&apos;t be held back by formatting rules and writer&apos;s block. We build tools that integrate state-of-the-art LLMs (GPT-4o-mini &amp; Gemini) with professional resume writing expertise. Our platform parses your existing credentials, structures them into clean, ATS-compliant formats, and tailors every bullet point to hit target job keywords.
+            </p>
           </div>
         </div>
-        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-72 h-72 bg-blue-400/5 rounded-full blur-3xl pointer-events-none"></div>
       </section>
 
       {/* Key Features Section */}
@@ -488,69 +481,47 @@ export default function LandingPage() {
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {/* Starter Plan */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+            {/* 1 Month Plan */}
             <div className="border border-slate-200 rounded-2xl p-8 hover:shadow-md transition-all flex flex-col justify-between">
               <div>
-                <h3 className="font-bold text-lg text-slate-950 mb-2">Starter</h3>
+                <h3 className="font-bold text-lg text-slate-950 mb-2">1 Month</h3>
                 <div className="flex items-baseline gap-1 mb-4">
                   <span className="text-4xl font-extrabold text-slate-950">₹499</span>
-                  <span className="text-slate-500 text-xs">/ 3 months</span>
+                  <span className="text-slate-500 text-xs">/ 1 month</span>
                 </div>
                 <ul className="space-y-3 text-sm text-slate-600 mb-8">
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> Unlimited Resumes</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> All 5 ATS Templates</li>
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> AI Optimization</li>
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> Access All ATS Templates</li>
                   <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> PDF Download</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> Basic AI optimization</li>
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> Access for 1 month</li>
                 </ul>
               </div>
               <Link href="/pricing" className="w-full text-center py-3 bg-slate-100 hover:bg-slate-200 text-slate-950 rounded-xl font-semibold transition-colors text-sm">
-                Get Starter
+                Get 1 Month Plan
               </Link>
             </div>
             
-            {/* Popular Plan */}
+            {/* 3 Months Plan */}
             <div className="border-2 border-blue-500 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between relative bg-blue-50/20">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-xs font-bold px-3 py-0.5 rounded-full uppercase tracking-wider">
                 ⭐ Most Popular
               </div>
               <div>
-                <h3 className="font-bold text-lg text-slate-950 mb-2">Popular</h3>
+                <h3 className="font-bold text-lg text-slate-950 mb-2">3 Months</h3>
                 <div className="flex items-baseline gap-1 mb-4">
-                  <span className="text-4xl font-extrabold text-slate-950">₹799</span>
-                  <span className="text-slate-500 text-xs">/ 6 months</span>
+                  <span className="text-4xl font-extrabold text-slate-950">₹699</span>
+                  <span className="text-slate-500 text-xs">/ 3 months</span>
                 </div>
                 <ul className="space-y-3 text-sm text-slate-600 mb-8">
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> Everything in Starter</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> Word Download (.docx)</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> Advanced AI optimization</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> CV Upload & Parse</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> ATS Score Check</li>
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> AI Optimization</li>
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> Access All ATS Templates</li>
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> PDF Download</li>
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> Access for 3 months</li>
                 </ul>
               </div>
               <Link href="/pricing" className="w-full text-center py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold transition-colors text-sm">
-                Get Popular
-              </Link>
-            </div>
-            
-            {/* Best Value Plan */}
-            <div className="border border-slate-200 rounded-2xl p-8 hover:shadow-md transition-all flex flex-col justify-between">
-              <div>
-                <h3 className="font-bold text-lg text-slate-950 mb-2">Best Value</h3>
-                <div className="flex items-baseline gap-1 mb-4">
-                  <span className="text-4xl font-extrabold text-slate-950">₹1299</span>
-                  <span className="text-slate-500 text-xs">/ 12 months</span>
-                </div>
-                <ul className="space-y-3 text-sm text-slate-600 mb-8">
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> Everything in Popular</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> WhatsApp Support widget</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> LinkedIn Optimizer</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> Cover Letter Builder</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> 1-on-1 Review Session</li>
-                </ul>
-              </div>
-              <Link href="/pricing" className="w-full text-center py-3 bg-slate-100 hover:bg-slate-200 text-slate-955 rounded-xl font-semibold transition-colors text-sm">
-                Get Best Value
+                Get 3 Months Plan
               </Link>
             </div>
           </div>

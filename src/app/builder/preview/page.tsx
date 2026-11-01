@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Download, FileText, Loader2, Save, Check, Mail, Share2, Eye, EyeOff, Sliders } from "lucide-react";
+import { ArrowLeft, Download, FileText, Loader2, Save, Check, Mail, Eye, EyeOff, Sliders } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import { ClassicTemplate } from "@/components/templates/ClassicTemplate";
 import { ModernTemplate } from "@/components/templates/ModernTemplate";
@@ -49,8 +49,6 @@ export default function PreviewPage() {
 
   const [emailing, setEmailing] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
-  const [sharing, setSharing] = useState(false);
-  const [shared, setShared] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem("intellico_resume");
@@ -65,6 +63,17 @@ export default function PreviewPage() {
     const storedVisibility = localStorage.getItem("intellico_visibility");
     if (storedVisibility) {
       try { setVisibleSections(JSON.parse(storedVisibility)); } catch {}
+    }
+
+    // Auto-trigger PDF download if requested from dashboard
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("download") === "true") {
+        const timer = setTimeout(() => {
+          handleDownloadPdf();
+        }, 700);
+        return () => clearTimeout(timer);
+      }
     }
   }, []);
 
@@ -218,21 +227,6 @@ export default function PreviewPage() {
     }
   };
 
-  const handleShareLink = async () => {
-    setSharing(true);
-    try {
-      await handleSave();
-      const shareUrl = `${window.location.origin}/share/${resumeId}`;
-      await navigator.clipboard.writeText(shareUrl);
-      setShared(true);
-      setTimeout(() => setShared(false), 3000);
-    } catch {
-      alert("Failed to copy link.");
-    } finally {
-      setSharing(false);
-    }
-  };
-
   const TemplateComponent = {
     classic: ClassicTemplate,
     modern: ModernTemplate,
@@ -287,9 +281,6 @@ export default function PreviewPage() {
             <div className="flex flex-wrap items-center gap-3">
               <Button variant="secondary" size="sm" onClick={handleSave} loading={saving}>
                 {saved ? <><Check className="w-4 h-4 text-green-400" /> Saved!</> : <><Save className="w-4 h-4" /> Save</>}
-              </Button>
-              <Button variant="secondary" size="sm" onClick={handleShareLink} loading={sharing}>
-                {shared ? <><Check className="w-4 h-4 text-green-400" /> Copied link!</> : <><Share2 className="w-4 h-4" /> Share Link</>}
               </Button>
               <Button variant="secondary" size="sm" onClick={handleEmailCopy} loading={emailing}>
                 {emailSent ? <><Check className="w-4 h-4 text-green-400" /> Emailed!</> : <><Mail className="w-4 h-4" /> Email Copy</>}

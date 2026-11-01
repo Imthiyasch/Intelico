@@ -67,11 +67,11 @@ export default function PricingPage() {
           </div>
 
           {/* Plans */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto mb-20">
             {PRICING_PLANS.map((plan) => (
               <div
                 key={plan.id}
-                className={`relative rounded-2xl p-8 transition-all duration-300 ${
+                className={`relative rounded-2xl p-8 transition-all duration-300 flex flex-col justify-between ${
                   plan.highlighted
                     ? "border-2 border-blue-500 shadow-xl bg-white"
                     : "glass border border-slate-200"
@@ -84,29 +84,31 @@ export default function PricingPage() {
                   </div>
                 )}
 
-                <div className="mb-6">
-                  <h2 className="font-display text-xl font-bold mb-1">{plan.name}</h2>
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-5xl font-black">
-                      {plan.price === 0 ? "₹0" : `₹${plan.price}`}
-                    </span>
-                    {plan.price > 0 && (
-                      <span className="text-slate-400 text-sm">/ {plan.period}</span>
+                <div>
+                  <div className="mb-6">
+                    <h2 className="font-display text-xl font-bold mb-1">{plan.name}</h2>
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-5xl font-black">
+                        {plan.price === 0 ? "₹0" : `₹${plan.price}`}
+                      </span>
+                      {plan.price > 0 && (
+                        <span className="text-slate-400 text-sm">/ {plan.period}</span>
+                      )}
+                    </div>
+                    {plan.price === 0 && (
+                      <span className="text-sm text-slate-500">Forever free</span>
                     )}
                   </div>
-                  {plan.price === 0 && (
-                    <span className="text-sm text-slate-500">Forever free</span>
-                  )}
-                </div>
 
-                <ul className="space-y-3 mb-8">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-600">
-                      <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+                  <ul className="space-y-3 mb-8">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-600">
+                        <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
                 <button
                   onClick={() => handlePayment(plan.id)}
@@ -120,7 +122,7 @@ export default function PricingPage() {
                   {loading === plan.id ? (
                     <span className="animate-spin mr-2">⟳</span>
                   ) : null}
-                  {plan.price === 0 ? "Get Started Free" : `Buy ${plan.name}`}
+                  {plan.price === 0 ? "Get Started Free" : `Buy ${plan.name} Plan`}
                   {plan.price > 0 && <ArrowRight className="w-4 h-4 ml-2" />}
                 </button>
               </div>
@@ -128,7 +130,7 @@ export default function PricingPage() {
           </div>
 
           {/* Comparison table */}
-          <div className="glass rounded-2xl overflow-hidden mb-16 border border-slate-200">
+          <div className="glass rounded-2xl overflow-hidden mb-16 border border-slate-200 max-w-3xl mx-auto">
             <div className="px-8 py-5 border-b border-slate-200">
               <h2 className="font-display text-xl font-bold">Feature Comparison</h2>
             </div>
@@ -137,30 +139,23 @@ export default function PricingPage() {
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-50/50">
                     <th className="text-left px-8 py-4 text-slate-500 font-medium">Feature</th>
-                    <th className="px-6 py-4 text-center font-semibold">Starter (3 Mo)</th>
-                    <th className="px-6 py-4 text-center font-semibold text-blue-600">Popular (6 Mo)</th>
-                    <th className="px-6 py-4 text-center font-semibold">Best Value (1 Yr)</th>
+                    <th className="px-6 py-4 text-center font-semibold text-slate-800">1 Month (₹499)</th>
+                    <th className="px-6 py-4 text-center font-semibold text-blue-600">3 Months (₹699)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
                   {[
-                    ["AI Resume Builder", "✓", "✓", "✓"],
-                    ["Templates", "All 5", "All 5", "All 5"],
-                    ["PDF & Word Download", "✓", "✓", "✓"],
-                    ["AI Optimization", "✓", "✓", "✓"],
-                    ["CV Upload & Parse", "✓", "✓", "✓"],
-                    ["ATS Score Check", "✓", "✓", "✓"],
-                    ["Job Targeting", "✓", "✓", "✓"],
-                    ["Cover Letter", "—", "✓", "✓"],
-                    ["Shareable Link", "—", "✓", "✓"],
-                    ["Priority Support", "—", "—", "✓"],
-                    ["Free LinkedIn Review", "—", "—", "✓"],
-                  ].map(([feat, s3, s6, s12]) => (
+                    ["AI Optimization", "✓", "✓"],
+                    ["Access All ATS Templates", "✓", "✓"],
+                    ["PDF Download", "✓", "✓"],
+                    ["Access Duration", "1 Month", "3 Months"],
+                    ["Unlimited Resume Creation", "✓", "✓"],
+                    ["ATS Score Checker", "✓", "✓"],
+                  ].map(([feat, m1, m3]) => (
                     <tr key={feat} className="hover:bg-slate-50 transition-colors">
-                      <td className="px-8 py-3.5 text-slate-700">{feat}</td>
-                      <td className="px-6 py-3.5 text-center text-slate-400">{s3}</td>
-                      <td className="px-6 py-3.5 text-center text-slate-700 font-medium">{s6}</td>
-                      <td className="px-6 py-3.5 text-center text-slate-400">{s12}</td>
+                      <td className="px-8 py-3.5 text-slate-700 font-medium">{feat}</td>
+                      <td className="px-6 py-3.5 text-center text-slate-600">{m1}</td>
+                      <td className="px-6 py-3.5 text-center text-blue-600 font-medium">{m3}</td>
                     </tr>
                   ))}
                 </tbody>

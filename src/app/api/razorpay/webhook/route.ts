@@ -28,10 +28,10 @@ export async function POST(req: NextRequest) {
 
       if (userId && planId) {
         const expiresAt = new Date();
-        if (planId === "pro") {
-          expiresAt.setMonth(expiresAt.getMonth() + 3);
+        if (planId === "1-month" || planId === "starter") {
+          expiresAt.setMonth(expiresAt.getMonth() + 1);
         } else {
-          expiresAt.setFullYear(expiresAt.getFullYear() + 1);
+          expiresAt.setMonth(expiresAt.getMonth() + 3);
         }
 
         await supabase.from("subscriptions").upsert({

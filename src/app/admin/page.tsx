@@ -25,9 +25,11 @@ export default function AdminPage() {
   const [recentActivities, setRecentActivities] = useState<any[]>([]);
   const [planCounts, setPlanCounts] = useState<Record<string, number>>({
     free: 0,
+    "1-month": 0,
+    "3-months": 0,
     starter: 0,
     popular: 0,
-    "best-value": 0
+    "best-value": 0,
   });
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -78,7 +80,14 @@ export default function AdminPage() {
         setResumesCount(totalResumes);
 
         // Plan counts aggregation from live user plans
-        const counts: Record<string, number> = { free: 0, starter: 0, popular: 0, "best-value": 0 };
+        const counts: Record<string, number> = {
+          free: 0,
+          "1-month": 0,
+          "3-months": 0,
+          starter: 0,
+          popular: 0,
+          "best-value": 0,
+        };
         authList.forEach((u: any) => {
           const planName = u.plan || "free";
           counts[planName] = (counts[planName] || 0) + 1;
@@ -225,11 +234,15 @@ export default function AdminPage() {
             <TrendingUp className="w-5 h-5 text-blue-600" />
             <h2 className="text-xl font-bold">Subscription Plan Distribution</h2>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {["free", "starter", "popular", "best-value"].map((p) => (
-              <div key={p} className="rounded-xl border border-slate-100 p-4 text-center">
-                <p className="text-xs font-medium text-slate-500 capitalize mb-1">{p === "best-value" ? "Best Value" : p}</p>
-                <p className="text-3xl font-black text-slate-800">{planCounts[p] || 0}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              { id: "free", label: "Free", count: planCounts["free"] || 0 },
+              { id: "1-month", label: "1 Month", count: (planCounts["1-month"] || 0) + (planCounts["starter"] || 0) },
+              { id: "3-months", label: "3 Months", count: (planCounts["3-months"] || 0) + (planCounts["popular"] || 0) + (planCounts["best-value"] || 0) },
+            ].map((p) => (
+              <div key={p.id} className="rounded-xl border border-slate-100 p-4 text-center">
+                <p className="text-xs font-medium text-slate-500 mb-1">{p.label}</p>
+                <p className="text-3xl font-black text-slate-800">{p.count}</p>
               </div>
             ))}
           </div>

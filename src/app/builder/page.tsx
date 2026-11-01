@@ -10,7 +10,7 @@ import { supabase } from "@/lib/supabase";
 import { ResumeData, ExperienceItem, EducationItem, EMPTY_RESUME } from "@/lib/types";
 import { generateId } from "@/lib/utils";
 
-type Tab = "upload" | "manual" | "ats-match";
+type Tab = "upload" | "manual";
 
 // Inner component — useSearchParams() requires a Suspense boundary in Next.js
 function BuilderPageInner() {
@@ -40,18 +40,6 @@ function BuilderPageInner() {
   const [saving, setSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
 
-  // ATS & Tailoring states
-  const [jobDescription, setJobDescription] = useState("");
-  const [analyzing, setAnalyzing] = useState(false);
-  const [tailoring, setTailoring] = useState(false);
-  const [atsResult, setAtsResult] = useState<{
-    score: number;
-    matchedKeywords: string[];
-    missingKeywords: string[];
-    suggestions: string[];
-  } | null>(null);
-  const [atsError, setAtsError] = useState("");
-
   // Expanded sections
   const [expandedExp, setExpandedExp] = useState<string[]>([]);
 
@@ -66,6 +54,13 @@ function BuilderPageInner() {
       router.replace("/builder");
       return;
     }
+
+    // Support tab navigation (e.g. ?tab=upload)
+    const tabParam = searchParams.get("tab") as Tab | null;
+    if (tabParam === "upload" || tabParam === "manual") {
+      setActiveTab(tabParam);
+    }
+
     // Load from localStorage if editing existing resume
     const stored = localStorage.getItem("intellico_resume");
     const storedId = localStorage.getItem("intellico_resume_id");
@@ -331,66 +326,6 @@ function BuilderPageInner() {
     }
   };
 
-  // ── ATS Match & Tailor ──────────────────────────────────────────────────
-  const handleAnalyzeAts = async () => {
-    if (!jobDescription.trim()) return;
-    setAnalyzing(true);
-    setAtsError("");
-    setAtsResult(null);
-    try {
-      const res = await fetch("/api/analyze-ats", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ resumeData, jobDescription }),
-      });
-      const json = await res.json();
-      if (res.ok) {
-        setAtsResult(json);
-      } else {
-        setAtsError(json.error || "Failed to analyze resume. Try again.");
-      }
-    } catch {
-      setAtsError("Network error. Please try again.");
-    } finally {
-      setAnalyzing(false);
-    }
-  };
-
-  const handleTailorResume = async () => {
-    if (!jobDescription.trim()) return;
-    setTailoring(true);
-    setAtsError("");
-    try {
-      const res = await fetch("/api/tailor-resume", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ resumeData, jobDescription }),
-      });
-      const json = await res.json();
-      if (res.ok && json.resumeData) {
-        setResumeData(json.resumeData);
-        localStorage.setItem("intellico_resume", JSON.stringify(json.resumeData));
-        alert("Success! Your resume has been tailored to the job description.");
-        // Re-analyze after tailoring to show improvement!
-        const reAnalyzeRes = await fetch("/api/analyze-ats", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ resumeData: json.resumeData, jobDescription }),
-        });
-        const reAnalyzeJson = await reAnalyzeRes.json();
-        if (reAnalyzeRes.ok) {
-          setAtsResult(reAnalyzeJson);
-        }
-      } else {
-        setAtsError(json.error || "Failed to tailor resume. Try again.");
-      }
-    } catch {
-      setAtsError("Network error. Please try again.");
-    } finally {
-      setTailoring(false);
-    }
-  };
-
   // ── Save Resume ────────────────────────────────────────────────────────
   const handleSave = async () => {
     setSaving(true);
@@ -485,7 +420,6 @@ function BuilderPageInner() {
             {([
               { key: "manual" as Tab, icon: FileText, label: "Manual Form" },
               { key: "upload" as Tab, icon: Upload, label: "Upload CV" },
-              { key: "ats-match" as Tab, icon: Sparkles, label: "ATS Match & Tailor" },
             ]).map(({ key, icon: Icon, label }) => (
               <button
                 key={key}
@@ -605,6 +539,35 @@ function BuilderPageInner() {
           {/* Manual Form Tab */}
           {activeTab === "manual" && (
             <div className="space-y-8 animate-fade-in">
+
+              {/* Job Targeting */}
+              <Section title="Job Targeting" icon="🎯">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Input
+                    label="Target Job Role"
+                    value={resumeData.jobRole || ""}
+                    onChange={(e) => setResumeData(prev => ({ ...prev, jobRole: e.target.value }))}
+                    placeholder="e.g. Software Engineer, Accountant, Marketing Manager"
+                    hint="Helps AI tailor your resume more precisely"
+                  />
+                  <Input
+                    label="Target Industry"
+                    value={resumeData.industry || ""}
+                    onChange={(e) => setResumeData(prev => ({ ...prev, industry: e.target.value }))}
+                    placeholder="e.g. Finance, Technology, Healthcare"
+                  />
+                </div>
+                <div className="mt-4">
+                  <Textarea
+                    label="Additional Instructions for AI"
+                    rows={3}
+                    value={resumeData.additionalInstructions || ""}
+                    onChange={(e) => setResumeData(prev => ({ ...prev, additionalInstructions: e.target.value }))}
+                    placeholder="e.g. Emphasize leadership skills. I'm transitioning from banking to fintech. Focus on quantified achievements..."
+                    hint="The AI will follow these instructions when optimizing your resume"
+                  />
+                </div>
+              </Section>
 
               {/* Personal Info */}
               <Section title="Personal Information" icon="👤">
@@ -952,35 +915,6 @@ function BuilderPageInner() {
                 />
               </Section>
 
-              {/* Job Targeting */}
-              <Section title="Job Targeting" icon="🎯">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <Input
-                    label="Target Job Role"
-                    value={resumeData.jobRole || ""}
-                    onChange={(e) => setResumeData(prev => ({ ...prev, jobRole: e.target.value }))}
-                    placeholder="e.g. Software Engineer, Accountant, Marketing Manager"
-                    hint="Helps AI tailor your resume more precisely"
-                  />
-                  <Input
-                    label="Target Industry"
-                    value={resumeData.industry || ""}
-                    onChange={(e) => setResumeData(prev => ({ ...prev, industry: e.target.value }))}
-                    placeholder="e.g. Finance, Technology, Healthcare"
-                  />
-                </div>
-                <div className="mt-4">
-                  <Textarea
-                    label="Additional Instructions for AI"
-                    rows={3}
-                    value={resumeData.additionalInstructions || ""}
-                    onChange={(e) => setResumeData(prev => ({ ...prev, additionalInstructions: e.target.value }))}
-                    placeholder="e.g. Emphasize leadership skills. I'm transitioning from banking to fintech. Focus on quantified achievements..."
-                    hint="The AI will follow these instructions when optimizing your resume"
-                  />
-                </div>
-              </Section>
-
               {/* AI Optimize Button */}
               <div className="glass rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 border border-slate-200">
                 <div className="flex-1">
@@ -1005,169 +939,6 @@ function BuilderPageInner() {
                   {saving ? "Saving..." : "Save & Preview"}
                 </Button>
               </div>
-            </div>
-          )}
-
-
-          {/* ATS Match Tab */}
-          {activeTab === "ats-match" && (
-            <div className="animate-fade-in space-y-6">
-              <div className="glass rounded-2xl p-6 border border-slate-200 space-y-4">
-                <h2 className="font-display font-semibold text-lg text-slate-800 flex items-center gap-2">
-                  <span>🎯</span>
-                  ATS Score & Job Matcher
-                </h2>
-                <p className="text-sm text-slate-500">
-                  Paste a target job description below. The AI will scan your resume, compute an ATS compatibility score, identify matched and missing keywords, and suggest improvements.
-                </p>
-                
-                <Textarea
-                  label="Job Description"
-                  rows={8}
-                  value={jobDescription}
-                  onChange={(e) => setJobDescription(e.target.value)}
-                  placeholder="Paste the full job description here (responsibilities, requirements, skills)..."
-                />
-
-                {atsError && (
-                  <div className="px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-sm text-red-600">
-                    {atsError}
-                  </div>
-                )}
-
-                <div className="flex flex-wrap gap-3">
-                  <Button
-                    onClick={handleAnalyzeAts}
-                    loading={analyzing}
-                    disabled={!jobDescription.trim() || tailoring}
-                    size="md"
-                  >
-                    Analyze ATS Match
-                  </Button>
-                  {atsResult && (
-                    <Button
-                      variant="secondary"
-                      onClick={handleTailorResume}
-                      loading={tailoring}
-                      disabled={analyzing}
-                      size="md"
-                    >
-                      <Sparkles className="w-4 h-4 text-blue-600 mr-2" />
-                      Tailor Resume to Job
-                    </Button>
-                  )}
-                </div>
-              </div>
-
-              {/* Audit Results */}
-              {atsResult && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 animate-slide-up">
-                  {/* ATS Score Card */}
-                  <div className="glass rounded-2xl p-6 border border-slate-200 flex flex-col items-center justify-center text-center">
-                    <h3 className="font-semibold text-sm text-slate-500 uppercase tracking-widest mb-4">ATS Compatibility</h3>
-                    
-                    {/* Circular Gauge */}
-                    <div className="relative w-36 h-36 flex items-center justify-center">
-                      <svg className="w-full h-full transform -rotate-90">
-                        <circle
-                          cx="72"
-                          cy="72"
-                          r="60"
-                          className="stroke-slate-100"
-                          strokeWidth="10"
-                          fill="transparent"
-                        />
-                        <circle
-                          cx="72"
-                          cy="72"
-                          r="60"
-                          className={`transition-all duration-1000 ${
-                            atsResult.score >= 80
-                              ? "stroke-green-500"
-                              : atsResult.score >= 60
-                              ? "stroke-amber-500"
-                              : "stroke-red-500"
-                          }`}
-                          strokeWidth="10"
-                          strokeDasharray={2 * Math.PI * 60}
-                          strokeDashoffset={2 * Math.PI * 60 * (1 - atsResult.score / 100)}
-                          strokeLinecap="round"
-                          fill="transparent"
-                        />
-                      </svg>
-                      <div className="absolute text-center">
-                        <span className="text-3xl font-black text-slate-800">{atsResult.score}</span>
-                        <span className="text-sm font-semibold text-slate-400">/100</span>
-                      </div>
-                    </div>
-
-                    <p className="mt-4 text-xs font-semibold text-slate-500">
-                      {atsResult.score >= 80 ? (
-                        <span className="text-green-600 bg-green-50 px-2.5 py-1 rounded-full">✓ Strong Match</span>
-                      ) : atsResult.score >= 60 ? (
-                        <span className="text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">⚠ Needs Improvement</span>
-                      ) : (
-                        <span className="text-red-600 bg-red-50 px-2.5 py-1 rounded-full">✗ Low Match</span>
-                      )}
-                    </p>
-                  </div>
-
-                  {/* Keywords Analysis */}
-                  <div className="glass rounded-2xl p-6 border border-slate-200 md:col-span-2 space-y-4">
-                    <h3 className="font-semibold text-sm text-slate-500 uppercase tracking-widest">Keyword Analysis</h3>
-                    
-                    <div className="space-y-3">
-                      <div>
-                        <span className="text-xs font-semibold text-green-600 uppercase tracking-wide">Matched Keywords ({atsResult.matchedKeywords.length})</span>
-                        <div className="flex flex-wrap gap-2 mt-1.5">
-                          {atsResult.matchedKeywords.map((kw) => (
-                            <span key={kw} className="px-2.5 py-1 rounded-lg text-xs font-medium bg-green-50 text-green-700 border border-green-200">
-                              ✓ {kw}
-                            </span>
-                          ))}
-                          {atsResult.matchedKeywords.length === 0 && (
-                            <p className="text-xs text-slate-400 italic">No matched keywords found yet.</p>
-                          )}
-                        </div>
-                      </div>
-
-                      <div>
-                        <span className="text-xs font-semibold text-red-500 uppercase tracking-wide">Missing Keywords ({atsResult.missingKeywords.length})</span>
-                        <div className="flex flex-wrap gap-2 mt-1.5">
-                          {atsResult.missingKeywords.map((kw) => (
-                            <span key={kw} className="px-2.5 py-1 rounded-lg text-xs font-medium bg-red-50 text-red-700 border border-red-200">
-                              + {kw}
-                            </span>
-                          ))}
-                          {atsResult.missingKeywords.length === 0 && (
-                            <p className="text-xs text-green-600 italic">Excellent! No major keywords missing.</p>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Checklist suggestions */}
-                  <div className="glass rounded-2xl p-6 border border-slate-200 md:col-span-3 space-y-4">
-                    <h3 className="font-semibold text-sm text-slate-500 uppercase tracking-widest flex items-center gap-2">
-                      📝 Actionable Recommendations
-                    </h3>
-                    <ul className="space-y-3">
-                      {atsResult.suggestions.map((sug, i) => (
-                        <li key={i} className="flex items-start gap-3 text-sm text-slate-600">
-                          <span className="text-blue-500 mt-0.5 font-bold">□</span>
-                          {sug}
-                        </li>
-                      ))}
-                      {atsResult.suggestions.length === 0 && (
-                        <li className="text-sm text-green-600 italic flex items-center gap-2">
-                          <span>✓</span> Your resume matches the job description perfectly! No recommendations needed.
-                        </li>
-                      )}
-                    </ul>
-                  </div>
-                </div>
-              )}
             </div>
           )}
         </div>

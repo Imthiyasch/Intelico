@@ -14,9 +14,11 @@ function getRazorpay() {
 }
 
 const PLAN_IDS: Record<string, string> = {
-  starter: "plan_starter_3mo",
-  popular: "plan_popular_6mo",
-  "best-value": "plan_bestvalue_12mo",
+  "1-month": "plan_1month",
+  "3-months": "plan_3months",
+  starter: "plan_1month",
+  popular: "plan_3months",
+  "best-value": "plan_3months",
 };
 
 export async function POST(req: NextRequest) {
@@ -33,11 +35,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid plan" }, { status: 400 });
     }
 
-    // Amounts in paise (INR): Starter=₹999, Popular=₹1799, Best Value=₹2999
+    // Amounts in paise (INR): 1 Month = ₹499 (49900 paise), 3 Months = ₹699 (69900 paise)
     const amounts: Record<string, number> = {
-      starter: 99900,
-      popular: 179900,
-      "best-value": 299900,
+      "1-month": 49900,
+      "3-months": 69900,
+      starter: 49900,
+      popular: 69900,
+      "best-value": 69900,
     };
     const order = await razorpay.orders.create({
       amount: amounts[planId],

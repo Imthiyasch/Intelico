@@ -91,46 +91,30 @@ export interface PricingPlan {
 
 export const PRICING_PLANS: PricingPlan[] = [
   {
-    id: "starter",
-    name: "Starter",
+    id: "1-month",
+    name: "1 Month",
     price: 499,
+    period: "1 month",
+    features: [
+      "AI Optimization",
+      "Access All ATS Templates",
+      "PDF Download",
+      "Access for 1 month",
+    ],
+    highlighted: false,
+  },
+  {
+    id: "3-months",
+    name: "3 Months",
+    price: 699,
     period: "3 months",
     features: [
-      "Unlimited Resumes",
-      "All 7 ATS Templates",
+      "AI Optimization",
+      "Access All ATS Templates",
       "PDF Download",
-      "Basic AI optimization",
-      "Basic Email Support",
-    ],
-    highlighted: false,
-  },
-  {
-    id: "popular",
-    name: "Popular",
-    price: 799,
-    period: "6 months",
-    features: [
-      "Everything in Starter",
-      "Word Download (.docx)",
-      "Advanced AI optimization",
-      "CV Upload & Parse",
-      "ATS Score Check",
+      "Access for 3 months",
     ],
     highlighted: true,
-  },
-  {
-    id: "best_value",
-    name: "Best Value",
-    price: 1299,
-    period: "12 months",
-    features: [
-      "Everything in Popular",
-      "Priority WhatsApp Support",
-      "LinkedIn Optimizer",
-      "Cover Letter Builder",
-      "1-on-1 Review Session",
-    ],
-    highlighted: false,
   },
 ];
 
