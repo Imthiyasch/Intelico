@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import WhatsAppWidget from "@/components/ui/WhatsAppWidget";
 
 export const metadata: Metadata = {
   title: "Intellico — AI-Powered ATS Resume Builder",
@@ -27,6 +28,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased min-h-screen bg-surface-950">
         {children}
+        <WhatsAppWidget />
       </body>
     </html>
   );
