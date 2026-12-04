@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import BeforeAfterShowcase from "@/components/landing/BeforeAfterShowcase";
 import { ArrowRight, Sparkles, TrendingUp, CheckCircle2, FileText, Check, Cpu, Target, Upload, Columns2, Download } from "lucide-react";
 
 export default function LandingPage() {
@@ -177,6 +178,9 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      {/* Before & After ATS Transformation Showcase */}
+      <BeforeAfterShowcase />
 
       {/* Secondary Section: Template Previews */}
       <section className="py-20 px-4 bg-slate-50 border-t border-slate-100">
