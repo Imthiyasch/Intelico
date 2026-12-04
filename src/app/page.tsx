@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { ArrowRight, Sparkles, TrendingUp, CheckCircle2, FileText, Check, Cpu } from "lucide-react";
+import { ArrowRight, Sparkles, TrendingUp, CheckCircle2, FileText, Check, Cpu, Target, Upload, Columns2, Download } from "lucide-react";
 
 export default function LandingPage() {
   return (
@@ -424,47 +424,71 @@ export default function LandingPage() {
       </section>
 
       {/* Key Features Section */}
-      <section className="py-24 px-4 bg-slate-50 border-t border-slate-100">
+      <section id="features" className="py-24 px-4 bg-[#070b14] text-white border-t border-slate-800/60">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight font-display">
-              Packed with <span className="text-blue-600">Advanced Features</span>
+          <div className="text-center mb-14">
+            <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight font-display">
+              Packed with <span className="text-blue-400">Advanced Features</span>
             </h2>
-            <p className="text-slate-600 mt-3 text-base max-w-xl mx-auto">
+            <p className="text-slate-400 mt-3 text-base max-w-xl mx-auto">
               Everything you need to create, optimize, customize, and export professional resumes.
             </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white p-8 rounded-2xl border border-slate-200/60 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center mb-6">
-                <Sparkles className="w-6 h-6 text-blue-600" />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+            {[
+              {
+                icon: Sparkles,
+                title: "AI Resume Optimization",
+                description:
+                  "Improve your summary, skills and experience descriptions with clearer, stronger wording.",
+              },
+              {
+                icon: Target,
+                title: "Job-Specific Tailoring",
+                description:
+                  "Adjust your content to match the role you are applying for, so each version speaks to that employer.",
+              },
+              {
+                icon: FileText,
+                title: "ATS-Friendly Templates",
+                description:
+                  "Structured layouts designed so applicant tracking systems can read every section correctly.",
+              },
+              {
+                icon: Upload,
+                title: "Existing CV Upload",
+                description:
+                  "Upload the resume you already have and improve it, with no need to retype anything.",
+              },
+              {
+                icon: Columns2,
+                title: "Live Editing & Preview",
+                description:
+                  "Edit the AI-generated content yourself while watching the final resume update beside it.",
+              },
+              {
+                icon: Download,
+                title: "PDF & Word Export",
+                description:
+                  "Download the completed resume in the format each employer asks for.",
+              },
+            ].map((feature) => (
+              <div
+                key={feature.title}
+                className="bg-[#0e1526] hover:bg-[#121b31] p-5 rounded-2xl border border-slate-800/90 hover:border-slate-400/60 transition-all duration-300 flex flex-col group"
+              >
+                <div className="w-10 h-10 rounded-xl bg-[#18223d] border border-indigo-400/20 group-hover:border-indigo-400/40 flex items-center justify-center mb-5 transition-colors">
+                  <feature.icon className="w-4 h-4 text-indigo-300" />
+                </div>
+                <h3 className="text-[15px] font-bold text-white leading-snug mb-3">
+                  {feature.title}
+                </h3>
+                <p className="text-slate-400 text-[13px] leading-relaxed">
+                  {feature.description}
+                </p>
               </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-3">AI Processing Engine</h3>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                Powered by ChatGPT-4o-mini and Gemini, our AI analyzes job descriptions, rewrites bullet points with strong action verbs, injects relevant keywords, and improves summaries instantly.
-              </p>
-            </div>
-            
-            <div className="bg-white p-8 rounded-2xl border border-slate-200/60 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center mb-6">
-                <FileText className="w-6 h-6 text-purple-600" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-3">ATS-Optimized Output</h3>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                All templates follow strict compliance guidelines: single-column layout, standard margins, no images/tables that disrupt parses, and standard resume section headers.
-              </p>
-            </div>
-            
-            <div className="bg-white p-8 rounded-2xl border border-slate-200/60 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center mb-6">
-                <CheckCircle2 className="w-6 h-6 text-emerald-600" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-3">Instant Feedback & Scoring</h3>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                Upload your CV or write your details manually, then scan it against target job descriptions to receive an immediate ATS Score and keyword checklist.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
