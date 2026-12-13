@@ -467,7 +467,7 @@ function BuilderPageInner() {
                 <input
                   id="cv-upload-input"
                   type="file"
-                  accept=".pdf,.docx,.doc"
+                  accept=".pdf,.docx,.png,.jpg,.jpeg,.webp"
                   className="hidden"
                   onChange={(e) => setUploadFile(e.target.files?.[0] || null)}
                 />
@@ -482,7 +482,7 @@ function BuilderPageInner() {
                 ) : (
                   <div>
                     <p className="text-lg font-semibold mb-2">Drop your CV here</p>
-                    <p className="text-slate-500 text-sm">Supports PDF and Word (.docx) · Max 5MB</p>
+                    <p className="text-slate-500 text-sm">Supports PDF (including scanned/Canva), Word (.docx), and Images · Max 5MB</p>
                   </div>
                 )}
               </div>
