@@ -202,7 +202,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-[#faf9ff] text-[#0b0835]">
       <Navbar />
 
       <main className="pt-24 pb-20 px-4">
@@ -211,11 +211,11 @@ export default function DashboardPage() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-10">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <LayoutDashboard className="w-5 h-5 text-blue-600" />
-                <span className="text-sm text-slate-500 font-medium">Dashboard</span>
+                <LayoutDashboard className="w-5 h-5 text-[#FF9900]" />
+                <span className="text-sm text-[#05004c] font-semibold">Dashboard</span>
               </div>
-              <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Welcome, <span className="gradient-text">{getFormattedUserName()}</span>! 👋
+              <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#05004c] tracking-tight">
+                Welcome, <span className="text-[#FF9900]">{getFormattedUserName()}</span>! 👋
               </h1>
               <div className="text-slate-500 text-sm mt-2 flex items-center flex-wrap gap-2.5">
                 <span>{user?.email}</span>

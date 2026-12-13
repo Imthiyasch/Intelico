@@ -39,26 +39,26 @@ function AuthForm() {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-slate-50 flex flex-col items-center justify-center px-4 py-12 font-sans text-slate-900">
+    <div className="min-h-[100dvh] bg-[#faf9ff] flex flex-col items-center justify-center px-4 py-12 font-sans text-[#0b0835]">
       <div className="relative w-full max-w-md animate-fade-in">
         {/* Back button */}
-        <Link href="/" className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-700 mb-6 transition-colors font-medium">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-[#05004c] mb-6 transition-colors font-medium">
           <ArrowLeft className="w-4 h-4" />
           Back to Home
         </Link>
 
-        <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 text-center">
+        <div className="bg-white rounded-3xl p-6 sm:p-10 ambient-shadow border border-[#05004c]/10 text-center">
           {/* Logo */}
           <div className="flex items-center justify-center mb-8">
-            <div className="flex items-center justify-center bg-[#000080] px-4 py-2 rounded-xl shadow-md shadow-[#000080]/20">
-              <span className="font-display font-bold text-2xl sm:text-3xl tracking-tight">
+            <div className="flex items-center justify-center bg-[#05004c] px-5 py-2.5 rounded-full shadow-md shadow-[#05004c]/25">
+              <span className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">
                 <span className="text-white">Intelli</span>
                 <span className="text-[#FF9900]">co</span>
               </span>
             </div>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold mb-3 tracking-tight">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#05004c] mb-3 tracking-tight">
             Welcome
           </h1>
           <p className="text-slate-500 text-sm sm:text-base mb-8 sm:mb-10 leading-relaxed">

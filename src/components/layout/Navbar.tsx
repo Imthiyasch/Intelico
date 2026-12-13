@@ -98,12 +98,15 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               className={cn(
-                "px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200",
+                "px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 inline-flex items-center gap-1.5",
                 pathname === link.href
-                  ? "text-[#0052FF] bg-[#0052FF]/10"
-                  : "text-slate-600 hover:text-[#0052FF] hover:bg-slate-50"
+                  ? "text-[#05004c] bg-[#05004c]/10"
+                  : "text-slate-600 hover:text-[#05004c] hover:bg-[#05004c]/5"
               )}
             >
+              {pathname === link.href && (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FF9900]" />
+              )}
               {link.label}
             </Link>
           ))}
@@ -117,7 +120,7 @@ export default function Navbar() {
                 onClick={() => setUserMenuOpen(!userMenuOpen)}
                 className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all"
               >
-                <div className="w-7 h-7 rounded-full bg-brand-600 flex items-center justify-center text-xs font-bold text-white">
+                <div className="w-7 h-7 rounded-full bg-[#05004c] flex items-center justify-center text-xs font-bold text-[#FF9900]">
                   {user.email?.[0]?.toUpperCase() || "U"}
                 </div>
                 <span className="max-w-[120px] truncate">{user.email}</span>

@@ -43,7 +43,7 @@ export default function PricingPage() {
         order_id: orderId,
         name: "Intellico",
         description: `${planId.charAt(0).toUpperCase() + planId.slice(1)} Plan`,
-        theme: { color: "#6366f1" },
+        theme: { color: "#05004c" },
         handler: function() {
           window.location.href = "/dashboard?payment=success";
         },
@@ -57,7 +57,7 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-[#faf9ff] text-[#0b0835]">
       <Navbar />
       {/* Razorpay script */}
       <script src="https://checkout.razorpay.com/v1/checkout.js" async />
@@ -67,11 +67,11 @@ export default function PricingPage() {
           {/* Header */}
           <div className="text-center mb-16">
             <div className="section-label mb-3">Pricing</div>
-            <h1 className="font-display text-5xl md:text-6xl font-black mb-4">
+            <h1 className="font-display text-5xl md:text-6xl font-black text-[#05004c] mb-4">
               Simple{" "}
-              <span className="gradient-text">pricing</span>
+              <span className="text-[#FF9900]">pricing</span>
             </h1>
-            <p className="text-slate-500 text-lg max-w-xl mx-auto">
+            <p className="text-slate-600 text-lg max-w-xl mx-auto">
               Start free. Upgrade when you need more. No hidden fees, no monthly subscriptions.
             </p>
           </div>
@@ -81,28 +81,27 @@ export default function PricingPage() {
             {PRICING_PLANS.map((plan) => (
               <div
                 key={plan.id}
-                className={`relative rounded-2xl p-8 transition-all duration-300 flex flex-col justify-between ${
+                className={`relative rounded-2xl p-8 transition-all duration-300 flex flex-col justify-between bg-white ${
                   plan.highlighted
-                    ? "border-2 border-blue-500 shadow-xl bg-white"
-                    : "glass border border-slate-200"
+                    ? "border-2 border-[#05004c] ambient-shadow-lg"
+                    : "border border-[#05004c]/15 ambient-shadow"
                 }`}
-                style={plan.highlighted ? { background: "linear-gradient(160deg, #f8fafc 0%, #eff6ff 100%)" } : {}}
               >
                 {plan.highlighted && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 badge-brand px-4 py-1 whitespace-nowrap">
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#FF9900] text-[#05004c] text-xs font-extrabold px-4 py-1 rounded-full uppercase tracking-wider shadow-md whitespace-nowrap">
                     ⭐ Most Popular
                   </div>
                 )}
 
                 <div>
                   <div className="mb-6">
-                    <h2 className="font-display text-xl font-bold mb-1">{plan.name}</h2>
+                    <h2 className="font-display text-xl font-bold text-[#05004c] mb-1">{plan.name}</h2>
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-5xl font-black">
+                      <span className="text-5xl font-black text-[#05004c]">
                         {plan.price === 0 ? "₹0" : `₹${plan.price}`}
                       </span>
                       {plan.price > 0 && (
-                        <span className="text-slate-400 text-sm">/ {plan.period}</span>
+                        <span className="text-slate-500 text-sm">/ {plan.period}</span>
                       )}
                     </div>
                     {plan.price === 0 && (
@@ -112,8 +111,8 @@ export default function PricingPage() {
 
                   <ul className="space-y-3 mb-8">
                     {plan.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-600">
-                        <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+                      <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-700">
+                        <CheckCircle className="w-4 h-4 text-[#FF9900] flex-shrink-0 mt-0.5" />
                         {feature}
                       </li>
                     ))}
@@ -140,17 +139,17 @@ export default function PricingPage() {
           </div>
 
           {/* Comparison table */}
-          <div className="glass rounded-2xl overflow-hidden mb-16 border border-slate-200 max-w-3xl mx-auto">
-            <div className="px-8 py-5 border-b border-slate-200">
+          <div className="bg-white rounded-2xl overflow-hidden mb-16 border border-[#05004c]/15 ambient-shadow max-w-3xl mx-auto">
+            <div className="px-8 py-5 border-b border-[#05004c]/10 bg-[#05004c] text-white">
               <h2 className="font-display text-xl font-bold">Feature Comparison</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50/50">
-                    <th className="text-left px-8 py-4 text-slate-500 font-medium">Feature</th>
-                    <th className="px-6 py-4 text-center font-semibold text-slate-800">1 Month (₹499)</th>
-                    <th className="px-6 py-4 text-center font-semibold text-blue-600">3 Months (₹699)</th>
+                  <tr className="border-b border-slate-200 bg-[#f4f3fa]">
+                    <th className="text-left px-8 py-4 text-slate-600 font-semibold">Feature</th>
+                    <th className="px-6 py-4 text-center font-bold text-[#05004c]">1 Month (₹499)</th>
+                    <th className="px-6 py-4 text-center font-bold text-[#e68a00]">3 Months (₹699)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
@@ -162,10 +161,10 @@ export default function PricingPage() {
                     ["Unlimited Resume Creation", "✓", "✓"],
                     ["ATS Score Checker", "✓", "✓"],
                   ].map(([feat, m1, m3]) => (
-                    <tr key={feat} className="hover:bg-slate-50 transition-colors">
+                    <tr key={feat} className="hover:bg-[#f4f3fa]/60 transition-colors">
                       <td className="px-8 py-3.5 text-slate-700 font-medium">{feat}</td>
-                      <td className="px-6 py-3.5 text-center text-slate-600">{m1}</td>
-                      <td className="px-6 py-3.5 text-center text-blue-600 font-medium">{m3}</td>
+                      <td className="px-6 py-3.5 text-center text-[#05004c] font-medium">{m1}</td>
+                      <td className="px-6 py-3.5 text-center text-[#e68a00] font-bold">{m3}</td>
                     </tr>
                   ))}
                 </tbody>

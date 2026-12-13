@@ -51,7 +51,7 @@ const atsTips = [
 
 export default function ATSGuidePage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-[#faf9ff] text-[#0b0835]">
       <Navbar />
 
       <main className="pt-32 pb-20 px-4">
@@ -59,9 +59,9 @@ export default function ATSGuidePage() {
           {/* Hero */}
           <div className="text-center mb-16">
             <div className="section-label mb-3">ATS Guide</div>
-            <h1 className="font-display text-5xl md:text-6xl font-black mb-4">
+            <h1 className="font-display text-5xl md:text-6xl font-black text-[#05004c] mb-4">
               What is{" "}
-              <span className="gradient-text">ATS</span> and Why It Matters
+              <span className="text-[#FF9900]">ATS</span> and Why It Matters
             </h1>
             <p className="text-slate-500 text-lg max-w-2xl mx-auto">
               Learn how Applicant Tracking Systems work and how to make your resume beat them every time.
@@ -101,7 +101,7 @@ export default function ATSGuidePage() {
                 { step: "5", title: "Human Review", desc: "Only top-scoring resumes reach the recruiter's screen." },
               ].map((item) => (
                 <div key={item.step} className="flex gap-4 items-start">
-                  <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-sm font-bold text-blue-700 flex-shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-[#05004c] flex items-center justify-center text-sm font-bold text-[#FF9900] flex-shrink-0">
                     {item.step}
                   </div>
                   <div>
