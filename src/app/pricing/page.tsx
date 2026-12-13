@@ -6,6 +6,7 @@ import { CheckCircle, Zap, ArrowRight, MessageCircle } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { PRICING_PLANS } from "@/lib/types";
+import { supabase } from "@/lib/supabase";
 
 export default function PricingPage() {
   const [loading, setLoading] = useState<string | null>(null);
@@ -17,9 +18,18 @@ export default function PricingPage() {
     }
     setLoading(planId);
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session?.access_token) {
+        window.location.href = "/auth?redirected=true";
+        return;
+      }
+
       const res = await fetch("/api/razorpay/create-order", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`,
+        },
         body: JSON.stringify({ planId }),
       });
       const { orderId, amount, keyId } = await res.json();

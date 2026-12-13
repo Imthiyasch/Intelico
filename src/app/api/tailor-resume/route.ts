@@ -1,16 +1,40 @@
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 import { openai, aiModel } from "@/lib/ai";
+import { requireAuth } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
+
+const tailorSchema = z.object({
+  resumeData: z.record(z.string(), z.unknown()),
+  jobDescription: z.string().trim().min(10).max(15_000),
+});
 
 export async function POST(req: NextRequest) {
   try {
+    const auth = await requireAuth(req);
+    if (auth.error) return auth.error;
+
+    const rate = checkRateLimit(`ai:tailor:${auth.user.id}`, 10, 60_000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Rate limit exceeded. Please wait before tailoring again." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+      );
+    }
+
     if (!process.env.OPENAI_API_KEY && !process.env.GEMINI_API_KEY) {
       return NextResponse.json({ error: "AI service API key not configured" }, { status: 503 });
     }
 
-    const { resumeData, jobDescription } = await req.json();
+    const parsedBody = tailorSchema.safeParse(await req.json().catch(() => null));
+    if (!parsedBody.success) {
+      return NextResponse.json({ error: "Invalid resumeData or jobDescription" }, { status: 400 });
+    }
 
-    if (!resumeData || !jobDescription) {
-      return NextResponse.json({ error: "Missing resumeData or jobDescription" }, { status: 400 });
+    const resumeData = parsedBody.data.resumeData as Record<string, any>;
+    const { jobDescription } = parsedBody.data;
+    if (JSON.stringify(resumeData).length > 50_000) {
+      return NextResponse.json({ error: "Resume payload too large" }, { status: 413 });
     }
 
     const prompt = `You are an expert professional resume writer and ATS optimization specialist.

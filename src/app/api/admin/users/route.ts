@@ -1,22 +1,38 @@
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 import { createServerSupabase } from "@/lib/supabase";
-import { cookies } from "next/headers";
+import { requireAdmin } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 // Disable Next.js caching so every request fetches fresh data from Supabase
 export const dynamic = "force-dynamic";
 
+const adminActionSchema = z.object({
+  action: z.enum(["ban", "unban", "delete"]),
+  targetUserId: z.string().uuid("Invalid targetUserId"),
+});
+
 export async function GET(req: NextRequest) {
   try {
+    const auth = await requireAdmin(req);
+    if (auth.error) return auth.error;
+
+    const rate = checkRateLimit(`admin:users:get:${auth.user.id}`, 60, 60_000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Too many requests" },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+      );
+    }
+
     const supabase = createServerSupabase(); // Service role key client
-    
+
     // Fetch users directly from Supabase Auth Management (secured bypass RLS).
     // Default page size is 50 — use perPage:1000 to avoid silently missing users.
     const { data: { users }, error } = await supabase.auth.admin.listUsers({ perPage: 1000 });
     if (error) throw error;
 
     // Fetch resume count for each user.
-    // Supabase default limit is 1000 rows — set a high explicit limit so
-    // newly created resumes beyond 1000 are never silently dropped.
     const { data: resumes, error: resumesError } = await supabase
       .from("resumes")
       .select("user_id")
@@ -41,7 +57,7 @@ export async function GET(req: NextRequest) {
       last_sign_in_at: u.last_sign_in_at || null,
       banned_until: u.banned_until || null,
       plan: planMap[u.id] || "free",
-      resumeCount: resumeMap[u.id] || 0
+      resumeCount: resumeMap[u.id] || 0,
     }));
 
     return NextResponse.json({ users: formattedUsers });
@@ -53,57 +69,49 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("sb-access-token")?.value;
-    const supabase = createServerSupabase(); // Has service role key
+    const auth = await requireAdmin(req);
+    if (auth.error) return auth.error;
 
-    if (!token) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const rate = checkRateLimit(`admin:users:post:${auth.user.id}`, 30, 60_000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Too many requests" },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+      );
     }
 
-    const { data: { user }, error: userError } = await supabase.auth.getUser(token);
-    
-    if (userError || !user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const parsed = adminActionSchema.safeParse(await req.json().catch(() => null));
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Invalid request payload", details: parsed.error.flatten().fieldErrors },
+        { status: 400 }
+      );
     }
 
-    const adminEmails = (process.env.ADMIN_EMAILS || "").split(",").map(e => e.trim().toLowerCase());
-    const userEmail = user.email?.toLowerCase();
-
-    if (!userEmail || !adminEmails.includes(userEmail)) {
-      return NextResponse.json({ error: "Forbidden: Admin access required" }, { status: 403 });
-    }
-
-    const body = await req.json();
-    const { action, targetUserId } = body;
-
-    if (!targetUserId || !action) {
-      return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
-    }
+    const { action, targetUserId } = parsed.data;
+    const supabase = createServerSupabase();
 
     if (action === "ban") {
       const { error } = await supabase.auth.admin.updateUserById(targetUserId, { ban_duration: "87600h" });
       if (error) throw error;
-      
-      // Log activity
+
       await supabase.from("activities").insert({
-        user_id: user.id,
+        user_id: auth.user.id,
         action: "Banned User",
-        details: { targetUserId }
+        details: { targetUserId },
       });
-      
+
       return NextResponse.json({ success: true, message: "User banned successfully" });
-    } 
-    
+    }
+
     if (action === "unban") {
       const { error } = await supabase.auth.admin.updateUserById(targetUserId, { ban_duration: "none" });
       if (error) throw error;
-      
-      // Log activity
+
       await supabase.from("activities").insert({
-        user_id: user.id,
+        user_id: auth.user.id,
         action: "Unbanned User",
-        details: { targetUserId }
+        details: { targetUserId },
       });
 
       return NextResponse.json({ success: true, message: "User unbanned successfully" });
@@ -112,19 +120,17 @@ export async function POST(req: NextRequest) {
     if (action === "delete") {
       const { error } = await supabase.auth.admin.deleteUser(targetUserId);
       if (error) throw error;
-      
-      // Log activity
+
       await supabase.from("activities").insert({
-        user_id: user.id,
+        user_id: auth.user.id,
         action: "Deleted User",
-        details: { targetUserId }
+        details: { targetUserId },
       });
 
       return NextResponse.json({ success: true, message: "User deleted successfully" });
     }
 
     return NextResponse.json({ error: "Invalid action" }, { status: 400 });
-
   } catch (error: any) {
     console.error("Admin user action error:", error);
     return NextResponse.json({ error: error.message || "Internal Server Error" }, { status: 500 });

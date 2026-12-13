@@ -273,9 +273,15 @@ function BuilderPageInner() {
   const handleOptimize = async () => {
     setOptimizing(true);
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (session?.access_token) {
+        headers.Authorization = `Bearer ${session.access_token}`;
+      }
+
       const res = await fetch("/api/optimize-resume", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({
           resumeData,
           jobRole: resumeData.jobRole,
@@ -311,7 +317,13 @@ function BuilderPageInner() {
     formData.append("file", uploadFile);
 
     try {
-      const res = await fetch("/api/parse-cv", { method: "POST", body: formData });
+      const { data: { session } } = await supabase.auth.getSession();
+      const headers: Record<string, string> = {};
+      if (session?.access_token) {
+        headers.Authorization = `Bearer ${session.access_token}`;
+      }
+
+      const res = await fetch("/api/parse-cv", { method: "POST", headers, body: formData });
       const json = await res.json();
       if (json.resumeData) {
         setResumeData(json.resumeData);

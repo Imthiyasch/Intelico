@@ -17,6 +17,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [user, setUser] = useState<{ email?: string } | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
@@ -28,11 +29,30 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      setUser(data.user ? { email: data.user.email } : null);
+    const syncUser = async (accessToken?: string | null, email?: string | null) => {
+      if (!email) {
+        setUser(null);
+        setIsAdmin(false);
+        return;
+      }
+      setUser({ email });
+      try {
+        const res = await fetch("/api/auth/me", {
+          cache: "no-store",
+          headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
+        });
+        const data = await res.json();
+        setIsAdmin(Boolean(data?.isAdmin));
+      } catch {
+        setIsAdmin(false);
+      }
+    };
+
+    supabase.auth.getSession().then(({ data }) => {
+      syncUser(data.session?.access_token, data.session?.user?.email);
     });
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ? { email: session.user.email } : null);
+      syncUser(session?.access_token, session?.user?.email);
     });
     return () => listener.subscription.unsubscribe();
   }, []);
@@ -121,7 +141,7 @@ export default function Navbar() {
                     <User className="w-4 h-4" />
                     Builder
                   </Link>
-                  {user?.email && process.env.NEXT_PUBLIC_ADMIN_EMAILS?.includes(user.email) && (
+                  {isAdmin && (
                     <Link
                       href="/admin"
                       className="flex items-center gap-2 px-4 py-3 text-sm text-blue-600 hover:text-blue-700 hover:bg-blue-50 transition-colors"
@@ -192,7 +212,7 @@ export default function Navbar() {
                   <Link href="/dashboard" onClick={() => setMobileOpen(false)} className="block btn-secondary text-center">
                     Dashboard
                   </Link>
-                  {user?.email && process.env.NEXT_PUBLIC_ADMIN_EMAILS?.includes(user.email) && (
+                  {isAdmin && (
                     <Link href="/admin" onClick={() => setMobileOpen(false)} className="block btn-secondary text-center text-blue-600 border-blue-200 bg-blue-50">
                       Admin Panel
                     </Link>

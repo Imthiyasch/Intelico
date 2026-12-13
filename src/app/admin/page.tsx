@@ -38,18 +38,24 @@ export default function AdminPage() {
     try {
       setLoading(true);
       const { data: { session } } = await supabase.auth.getSession();
-      
+
       if (!session || !session.user) {
         router.push("/auth");
         return;
       }
 
-      const userEmail = session.user.email?.toLowerCase() || "";
-      const allowedAdmins = ["imthiranu@gmail.com"];
-      
-      if (allowedAdmins.includes(userEmail)) {
+      // Verify admin role strictly on the server
+      const meRes = await fetch("/api/auth/me", {
+        cache: "no-store",
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+      const meJson = await meRes.json();
+
+      if (meRes.ok && meJson.isAdmin) {
         setAuthorized(true);
-        setAdminEmail(userEmail);
+        setAdminEmail(session.user.email || "");
         await fetchData(false);
       } else {
         setAuthorized(false);
@@ -65,9 +71,17 @@ export default function AdminPage() {
   const fetchData = async (isManualRefresh = false) => {
     if (isManualRefresh) setRefreshing(true);
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const authHeaders: Record<string, string> = session?.access_token
+        ? { Authorization: `Bearer ${session.access_token}` }
+        : {};
+
       // Fetch all users + resume counts from the API in one call.
       // cache: "no-store" ensures Next.js never serves a cached response.
-      const res = await fetch("/api/admin/users", { cache: "no-store" });
+      const res = await fetch("/api/admin/users", {
+        cache: "no-store",
+        headers: authHeaders,
+      });
       const json = await res.json();
 
       if (json.users) {

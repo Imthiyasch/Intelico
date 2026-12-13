@@ -3,7 +3,7 @@ import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BeforeAfterShowcase from "@/components/landing/BeforeAfterShowcase";
-import { ArrowRight, Sparkles, TrendingUp, CheckCircle2, FileText, Check, Cpu, Target, Upload, Columns2, Download } from "lucide-react";
+import { Sparkles, TrendingUp, CheckCircle2, FileText, Check, Cpu, Target, Upload, Columns2, Download } from "lucide-react";
 
 export default function LandingPage() {
   return (
@@ -30,13 +30,6 @@ export default function LandingPage() {
             </p>
             
             <div className="flex flex-wrap items-center gap-4 mb-10">
-              <Link
-                href="/dashboard"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#0052FF] hover:bg-[#003ec7] text-white rounded-xl font-semibold transition-all duration-200 active:scale-95 ambient-shadow"
-              >
-                <span>Get Started</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
               <a
                 href="#templates"
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 border-2 border-[#0052FF] text-[#0052FF] hover:bg-[#0052FF]/5 rounded-xl font-semibold transition-all duration-200 active:scale-95"

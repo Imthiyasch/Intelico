@@ -147,9 +147,15 @@ export default function PreviewPage() {
   const handleDownloadDocx = async () => {
     setDownloadingDoc(true);
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (session?.access_token) {
+        headers.Authorization = `Bearer ${session.access_token}`;
+      }
+
       const res = await fetch("/api/export-docx", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({ resumeData, templateId: selectedTemplate, title: resumeTitle }),
       });
       if (!res.ok) throw new Error("DOCX generation failed");
@@ -205,10 +211,16 @@ export default function PreviewPage() {
       // Auto save to ensure we have a resume ID
       await handleSave();
       
+      const { data: { session } } = await supabase.auth.getSession();
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (session?.access_token) {
+        headers.Authorization = `Bearer ${session.access_token}`;
+      }
+
       const shareUrl = `${window.location.origin}/share/${resumeId || "temp"}`;
       const res = await fetch("/api/email-resume", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({
           email: user.email,
           resumeTitle,

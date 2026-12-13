@@ -1,11 +1,37 @@
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 import { openai, aiModel } from "@/lib/ai";
+import { requireAuth } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 export const maxDuration = 30;
 
+const optimizeSchema = z.object({
+  resumeData: z.record(z.string(), z.unknown()),
+});
+
 export async function POST(req: NextRequest) {
   try {
-    const { resumeData } = await req.json();
+    const auth = await requireAuth(req);
+    if (auth.error) return auth.error;
+
+    const rate = checkRateLimit(`ai:optimize:${auth.user.id}`, 10, 60_000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Rate limit exceeded. Please wait before optimizing again." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+      );
+    }
+
+    const parsedBody = optimizeSchema.safeParse(await req.json().catch(() => null));
+    if (!parsedBody.success) {
+      return NextResponse.json({ error: "Invalid resumeData payload" }, { status: 400 });
+    }
+
+    const { resumeData } = parsedBody.data;
+    if (JSON.stringify(resumeData).length > 50_000) {
+      return NextResponse.json({ error: "Resume payload too large" }, { status: 413 });
+    }
 
     if (!process.env.OPENAI_API_KEY && !process.env.GEMINI_API_KEY) {
       return NextResponse.json({ error: "AI service API key not configured" }, { status: 503 });

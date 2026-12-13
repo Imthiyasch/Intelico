@@ -6,9 +6,25 @@ CREATE TABLE IF NOT EXISTS public.users (
   id UUID REFERENCES auth.users(id) ON DELETE CASCADE PRIMARY KEY,
   email TEXT,
   name TEXT,
-  plan TEXT DEFAULT 'free' CHECK (plan IN ('free', 'pro', 'premium')),
+  plan TEXT DEFAULT 'free' CHECK (plan IN ('free', '1-month', '3-months', 'starter', 'popular', 'best-value', 'pro', 'premium')),
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+-- Prevent authenticated users from modifying their own subscription plan
+CREATE OR REPLACE FUNCTION public.prevent_plan_self_update()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF NEW.plan IS DISTINCT FROM OLD.plan AND current_setting('request.jwt.claim.role', true) IS DISTINCT FROM 'service_role' THEN
+    RAISE EXCEPTION 'Forbidden: subscription plan can only be modified by the server';
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+DROP TRIGGER IF EXISTS block_user_plan_self_update ON public.users;
+CREATE TRIGGER block_user_plan_self_update
+  BEFORE UPDATE ON public.users
+  FOR EACH ROW EXECUTE FUNCTION public.prevent_plan_self_update();
 
 -- Trigger to auto-create user row on signup
 CREATE OR REPLACE FUNCTION public.handle_new_user()
@@ -38,16 +54,19 @@ CREATE TABLE IF NOT EXISTS public.resumes (
   user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
   title TEXT NOT NULL DEFAULT 'My Resume',
   content_json JSONB NOT NULL DEFAULT '{}',
-  template_id TEXT NOT NULL DEFAULT 'modern' CHECK (template_id IN ('classic', 'modern', 'minimal', 'bold', 'executive')),
+  template_id TEXT NOT NULL DEFAULT 'modern' CHECK (template_id IN ('classic', 'modern', 'minimal', 'bold', 'executive', 'sapphire', 'elegant')),
+  is_public BOOLEAN NOT NULL DEFAULT FALSE,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+ALTER TABLE public.resumes ADD COLUMN IF NOT EXISTS is_public BOOLEAN NOT NULL DEFAULT FALSE;
 
 -- Subscriptions table
 CREATE TABLE IF NOT EXISTS public.subscriptions (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
-  plan TEXT NOT NULL CHECK (plan IN ('pro', 'premium')),
+  plan TEXT NOT NULL CHECK (plan IN ('1-month', '3-months', 'starter', 'popular', 'best-value', 'pro', 'premium')),
   razorpay_payment_id TEXT,
   razorpay_subscription_id TEXT,
   status TEXT DEFAULT 'active' CHECK (status IN ('active', 'cancelled', 'expired')),
@@ -109,11 +128,13 @@ CREATE INDEX IF NOT EXISTS resumes_user_id_idx ON public.resumes(user_id);
 CREATE INDEX IF NOT EXISTS resumes_created_at_idx ON public.resumes(created_at DESC);
 CREATE INDEX IF NOT EXISTS subscriptions_user_id_idx ON public.subscriptions(user_id);
 
--- Grant permissions
+-- Grant least-privilege permissions
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
-GRANT ALL ON public.users TO authenticated;
+REVOKE ALL ON public.users FROM authenticated;
+GRANT SELECT, UPDATE (name) ON public.users TO authenticated;
 GRANT ALL ON public.resumes TO authenticated;
-GRANT ALL ON public.subscriptions TO authenticated;
+REVOKE ALL ON public.subscriptions FROM authenticated;
+GRANT SELECT ON public.subscriptions TO authenticated;
 
 -- Activities table for Admin Panel
 CREATE TABLE IF NOT EXISTS public.activities (

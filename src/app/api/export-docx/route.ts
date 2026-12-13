@@ -1,10 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 import {
   Document, Packer, Paragraph, TextRun, HeadingLevel,
   AlignmentType, BorderStyle, Table, TableRow, TableCell,
   WidthType, ShadingType,
 } from "docx";
 import { ResumeData } from "@/lib/types";
+import { requireAuth } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
+
+const exportDocxSchema = z.object({
+  resumeData: z.record(z.string(), z.unknown()),
+  title: z.string().trim().min(1).max(200).optional(),
+  templateId: z.string().max(50).optional(),
+});
 
 function formatDate(dateStr: string): string {
   if (!dateStr) return "";
@@ -39,7 +48,24 @@ function createBullet(text: string) {
 
 export async function POST(req: NextRequest) {
   try {
-    const { resumeData, title } = await req.json() as { resumeData: ResumeData; title: string };
+    const auth = await requireAuth(req);
+    if (auth.error) return auth.error;
+
+    const rate = checkRateLimit(`export-docx:${auth.user.id}`, 20, 60_000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Too many export requests. Please wait a moment." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+      );
+    }
+
+    const parsed = exportDocxSchema.safeParse(await req.json().catch(() => null));
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Invalid export payload" }, { status: 400 });
+    }
+
+    const resumeData = parsed.data.resumeData as unknown as ResumeData;
+    const title = parsed.data.title || "Resume";
     const { personalInfo, summary, experience, education, skills, projects = [], achievements = [], languages = [] } = resumeData;
 
     const contactLine = [
