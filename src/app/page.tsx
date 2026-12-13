@@ -7,45 +7,68 @@ import { ArrowRight, Sparkles, TrendingUp, CheckCircle2, FileText, Check, Cpu, T
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-900 overflow-x-hidden font-sans">
+    <div className="min-h-screen bg-[#faf8ff] text-[#131b2e] overflow-x-hidden font-sans">
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 px-4 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section className="relative pt-32 pb-24 md:pt-40 md:pb-28 px-4 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10 items-center">
           
           {/* Left Column: Text & Actions */}
           <div className="max-w-xl animate-fade-in z-10">
-            <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-blue-200 bg-blue-50 text-blue-700 text-sm font-semibold tracking-wide mb-6">
-              Backed by AI & Built for Your Career
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0052FF]/10 text-[#0052FF] text-xs font-bold tracking-wider uppercase mb-6">
+              <Sparkles className="w-3.5 h-3.5" />
+              Backed by AI &amp; Built for Your Career
             </div>
             
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight mb-8 text-slate-900">
-              Build an ATS-Friendly Resume That Gets You <span className="text-blue-600 italic">Noticed</span>
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.08] tracking-tight mb-6 text-[#131b2e]">
+              Build an ATS-Friendly Resume That Gets You <span className="text-[#0052FF] italic">Noticed</span>
             </h1>
+
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 max-w-lg">
+              Stop getting filtered out by automated tracking systems. Transform your experience into recruiter-ready, quantified impact statements in seconds.
+            </p>
             
-            <div className="flex flex-col sm:flex-row items-center gap-4 mb-12">
-              <Link href="/dashboard" className="w-full sm:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-semibold transition-all transition-colors text-center shadow-lg shadow-blue-600/20">
-                Get Started
+            <div className="flex flex-wrap items-center gap-4 mb-10">
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#0052FF] hover:bg-[#003ec7] text-white rounded-xl font-semibold transition-all duration-200 active:scale-95 ambient-shadow"
+              >
+                <span>Get Started</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
+              <a
+                href="#templates"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 border-2 border-[#0052FF] text-[#0052FF] hover:bg-[#0052FF]/5 rounded-xl font-semibold transition-all duration-200 active:scale-95"
+              >
+                See Templates
+              </a>
             </div>
             
-            <div className="flex items-center gap-4">
-              <div className="flex -space-x-3">
-                {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-slate-200 overflow-hidden relative">
-                    <Image src={`https://i.pravatar.cc/100?img=${i + 10}`} alt="User" fill className="object-cover" unoptimized />
-                  </div>
-                ))}
+            <div className="flex flex-wrap items-center gap-5">
+              <div className="flex items-center gap-3.5">
+                <div className="flex -space-x-3">
+                  {[1, 2, 3, 4].map((i) => (
+                    <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-slate-200 overflow-hidden relative shadow-sm">
+                      <Image src={`https://i.pravatar.cc/100?img=${i + 10}`} alt="User" fill className="object-cover" unoptimized />
+                    </div>
+                  ))}
+                </div>
+                <div className="text-sm font-medium text-slate-600">
+                  <div className="font-bold text-[#131b2e]">1M+ Active users</div>
+                  <div className="text-xs text-slate-500">Trusted globally</div>
+                </div>
               </div>
-              <div className="text-sm font-medium text-slate-600">
-                <span className="font-bold text-slate-900">1M+</span> Active users
+              <div className="h-8 w-px bg-slate-200 hidden sm:block" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200/80 ambient-shadow">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#0052FF]" />
+                <span className="text-xs font-bold text-[#131b2e] tracking-wide">98% ATS Pass Rate</span>
               </div>
             </div>
           </div>
 
           {/* Right Column: Interactive Resume Optimizer Dashboard */}
-          <div className="relative h-[600px] w-full rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 shadow-glow-lg animate-slide-up flex flex-col justify-between p-6 md:p-8">
+          <div className="relative h-[600px] w-full rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 ambient-shadow-lg animate-slide-up flex flex-col justify-between p-6 md:p-8">
             {/* Background Grid Accent */}
             <div className="absolute inset-0 bg-[radial-gradient(#312e81_1px,transparent_1px)] [background-size:20px_20px] opacity-40"></div>
             
@@ -183,27 +206,26 @@ export default function LandingPage() {
       <BeforeAfterShowcase />
 
       {/* Secondary Section: Template Previews */}
-      <section className="py-20 px-4 bg-slate-50 border-t border-slate-100">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 mb-12">
-          <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight">
-              Proven, ATS-Optimized <span className="text-blue-600">Templates</span>
-            </h2>
-            <p className="text-slate-600 mt-2 text-base max-w-xl">
-              Choose from our professionally engineered designs built to pass automatic parsers and land interviews.
-            </p>
-          </div>
+      <section id="templates" className="py-24 px-4 bg-[#faf8ff] border-t border-slate-200/60">
+        <div className="max-w-3xl mx-auto text-center mb-16">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[#0052FF]/10 text-[#0052FF] text-xs font-bold tracking-widest uppercase mb-4">
+            Proven Templates
+          </span>
+          <h2 className="font-display text-3xl md:text-5xl font-extrabold text-[#131b2e] leading-tight tracking-tight">
+            Proven, ATS-Optimized <span className="text-[#0052FF]">Templates</span>
+          </h2>
+          <p className="text-slate-600 mt-4 text-base md:text-lg max-w-2xl mx-auto">
+            Recruiter-approved layouts engineered for zero parsing errors and maximum visual clarity.
+          </p>
         </div>
         
         {/* Real-looking Template Previews */}
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
           
           {/* Card 1: Classic Professional */}
-          <div className="group cursor-pointer">
-            <div className="aspect-[3/4] bg-white rounded-2xl border border-slate-200 shadow-sm mb-4 group-hover:shadow-xl transition-all duration-300 p-5 overflow-hidden flex flex-col select-none relative">
-              <div className="absolute top-3 right-3 bg-blue-50 text-blue-600 text-[10px] font-bold px-2 py-0.5 rounded-full border border-blue-100 opacity-0 group-hover:opacity-100 transition-opacity">
-                Classic
-              </div>
+          <div className="group bg-white rounded-2xl p-6 border border-slate-200/70 ambient-shadow hover:ambient-shadow-lg transition-all duration-300 flex flex-col">
+            <div className="aspect-[3/4] bg-[#f2f3ff] rounded-xl border border-slate-200/80 mb-5 p-4 overflow-hidden flex flex-col select-none relative">
+              <div className="bg-white rounded-lg p-4 shadow-sm flex-1 flex flex-col">
               {/* Miniature Classic Resume Layout */}
               <div className="font-serif text-slate-800 text-[9px] flex-1 flex flex-col justify-start">
                 <div className="text-center border-b border-slate-800 pb-1.5 mb-2.5">
@@ -252,19 +274,26 @@ export default function LandingPage() {
                   </div>
                 </div>
               </div>
+              </div>
+              <div className="absolute inset-0 bg-[#131b2e]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center rounded-xl">
+                <Link href="/builder?new=true" className="px-6 py-3 rounded-xl bg-[#0052FF] hover:bg-[#003ec7] text-white font-semibold text-sm shadow-lg transition-colors">
+                  Use Template
+                </Link>
+              </div>
             </div>
-            <h3 className="font-bold text-slate-900 text-lg group-hover:text-blue-600 transition-colors">Classic Professional</h3>
-            <p className="text-sm text-slate-500">Perfect for banking, consulting, law, and corporate finance.</p>
+            <h3 className="font-display font-bold text-[#131b2e] text-xl group-hover:text-[#0052FF] transition-colors mb-1.5">Classic Professional</h3>
+            <p className="text-sm text-slate-600 mb-4 flex-1">Perfect for banking, consulting, law, and corporate finance.</p>
+            <div className="flex flex-wrap gap-2">
+              <span className="px-2.5 py-1 rounded-full bg-[#0052FF]/10 text-[#0052FF] text-[11px] font-semibold">Finance</span>
+              <span className="px-2.5 py-1 rounded-full bg-[#0052FF]/10 text-[#0052FF] text-[11px] font-semibold">Consulting</span>
+            </div>
           </div>
 
           {/* Card 2: Creative Modern */}
-          <div className="group cursor-pointer">
-            <div className="aspect-[3/4] bg-white rounded-2xl border border-slate-200 shadow-sm mb-4 group-hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col select-none relative">
-              <div className="absolute top-3 right-3 bg-purple-50 text-purple-600 text-[10px] font-bold px-2 py-0.5 rounded-full border border-purple-100 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                Creative
-              </div>
-              {/* Top Accent Bar */}
-              <div className="h-2 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 w-full"></div>
+          <div className="group bg-white rounded-2xl p-6 border border-slate-200/70 ambient-shadow hover:ambient-shadow-lg transition-all duration-300 flex flex-col">
+            <div className="aspect-[3/4] bg-[#f2f3ff] rounded-xl border border-slate-200/80 mb-5 overflow-hidden flex flex-col select-none relative">
+              <div className="h-2 bg-gradient-to-r from-[#0052FF] via-indigo-500 to-purple-500 w-full"></div>
+              <div className="bg-white flex-1 flex flex-col">
               
               {/* Miniature Creative Resume Layout */}
               <div className="font-sans text-slate-800 text-[9px] flex-1 flex flex-col justify-start p-4 pt-3.5">
@@ -331,17 +360,24 @@ export default function LandingPage() {
                   </div>
                 </div>
               </div>
+              </div>
+              <div className="absolute inset-0 bg-[#131b2e]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center rounded-xl z-20">
+                <Link href="/builder?new=true" className="px-6 py-3 rounded-xl bg-[#0052FF] hover:bg-[#003ec7] text-white font-semibold text-sm shadow-lg transition-colors">
+                  Use Template
+                </Link>
+              </div>
             </div>
-            <h3 className="font-bold text-slate-900 text-lg group-hover:text-blue-600 transition-colors">Creative Modern</h3>
-            <p className="text-sm text-slate-500">Ideal for tech startups, product designers, software engineers, and marketers.</p>
+            <h3 className="font-display font-bold text-[#131b2e] text-xl group-hover:text-[#0052FF] transition-colors mb-1.5">Creative Modern</h3>
+            <p className="text-sm text-slate-600 mb-4 flex-1">Ideal for tech startups, product designers, software engineers, and marketers.</p>
+            <div className="flex flex-wrap gap-2">
+              <span className="px-2.5 py-1 rounded-full bg-[#0052FF]/10 text-[#0052FF] text-[11px] font-semibold">Product</span>
+              <span className="px-2.5 py-1 rounded-full bg-[#0052FF]/10 text-[#0052FF] text-[11px] font-semibold">Engineering</span>
+            </div>
           </div>
 
           {/* Card 3: Executive Layout */}
-          <div className="group cursor-pointer">
-            <div className="aspect-[3/4] bg-white rounded-2xl border border-slate-200 shadow-sm mb-4 group-hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col select-none relative">
-              <div className="absolute top-3 right-3 text-slate-400 text-[10px] font-bold px-2 py-0.5 rounded-full border border-slate-800 opacity-0 group-hover:opacity-100 transition-opacity z-20 bg-slate-950">
-                Executive
-              </div>
+          <div className="group bg-white rounded-2xl p-6 border border-slate-200/70 ambient-shadow hover:ambient-shadow-lg transition-all duration-300 flex flex-col">
+            <div className="aspect-[3/4] bg-white rounded-xl border border-slate-200/80 mb-5 overflow-hidden flex flex-col select-none relative">
               
               {/* Miniature Executive Resume Layout */}
               <div className="font-sans text-slate-800 text-[9px] flex-1 flex flex-col justify-start">
@@ -396,16 +432,25 @@ export default function LandingPage() {
                   </div>
                 </div>
               </div>
+              <div className="absolute inset-0 bg-[#131b2e]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center rounded-xl z-20">
+                <Link href="/builder?new=true" className="px-6 py-3 rounded-xl bg-[#0052FF] hover:bg-[#003ec7] text-white font-semibold text-sm shadow-lg transition-colors">
+                  Use Template
+                </Link>
+              </div>
             </div>
-            <h3 className="font-bold text-slate-900 text-lg group-hover:text-blue-600 transition-colors">Executive Premium</h3>
-            <p className="text-sm text-slate-500">Tailored for VPs, directors, team leaders, and senior executives.</p>
+            <h3 className="font-display font-bold text-[#131b2e] text-xl group-hover:text-[#0052FF] transition-colors mb-1.5">Executive Premium</h3>
+            <p className="text-sm text-slate-600 mb-4 flex-1">Tailored for VPs, directors, team leaders, and senior executives.</p>
+            <div className="flex flex-wrap gap-2">
+              <span className="px-2.5 py-1 rounded-full bg-[#0052FF]/10 text-[#0052FF] text-[11px] font-semibold">Leadership</span>
+              <span className="px-2.5 py-1 rounded-full bg-[#0052FF]/10 text-[#0052FF] text-[11px] font-semibold">Director+</span>
+            </div>
           </div>
 
         </div>
       </section>
 
       {/* About Intellico Section */}
-      <section className="py-20 md:py-28 px-6 sm:px-10 bg-[#05004c] text-white relative overflow-hidden">
+      <section id="about" className="py-20 md:py-28 px-6 sm:px-10 bg-[#05004c] text-white relative overflow-hidden">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Logo */}
           <div className="flex items-center justify-center">
@@ -431,10 +476,13 @@ export default function LandingPage() {
       <section id="features" className="py-24 px-4 bg-[#070b14] text-white border-t border-slate-800/60">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight font-display">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/25 text-indigo-300 text-xs font-bold tracking-widest uppercase mb-4">
+              Powerful Capabilities
+            </span>
+            <h2 className="text-3xl md:text-5xl font-extrabold text-white leading-tight font-display tracking-tight">
               Packed with <span className="text-blue-400">Advanced Features</span>
             </h2>
-            <p className="text-slate-400 mt-3 text-base max-w-xl mx-auto">
+            <p className="text-slate-400 mt-4 text-base md:text-lg max-w-xl mx-auto">
               Everything you need to create, optimize, customize, and export professional resumes.
             </p>
           </div>
@@ -498,58 +546,63 @@ export default function LandingPage() {
       </section>
 
       {/* Pricing Section */}
-      <section className="py-24 px-4 bg-white border-t border-slate-100">
-        <div className="max-w-7xl mx-auto">
+      <section id="pricing" className="py-24 px-4 bg-[#faf8ff] border-t border-slate-200/60">
+        <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight font-display">
-              Flexible <span className="text-blue-600">Subscription Plans</span>
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#0052FF]/10 text-[#0052FF] text-xs font-bold tracking-widest uppercase mb-4">
+              Transparent Pricing
+            </span>
+            <h2 className="text-3xl md:text-5xl font-extrabold text-[#131b2e] leading-tight font-display tracking-tight">
+              Simple, Transparent <span className="text-[#0052FF]">Pricing</span>
             </h2>
-            <p className="text-slate-600 mt-3 text-base max-w-xl mx-auto">
-              Start building today. Upgrade anytime to access premium layouts and advanced AI tools.
+            <p className="text-slate-600 mt-4 text-base md:text-lg max-w-xl mx-auto">
+              No hidden subscriptions. Choose the plan that fits your job search timeline.
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto items-stretch">
             {/* 1 Month Plan */}
-            <div className="border border-slate-200 rounded-2xl p-8 hover:shadow-md transition-all flex flex-col justify-between">
+            <div className="bg-white border border-slate-200/80 rounded-2xl p-8 sm:p-10 ambient-shadow hover:ambient-shadow-lg transition-all flex flex-col justify-between">
               <div>
-                <h3 className="font-bold text-lg text-slate-950 mb-2">1 Month</h3>
-                <div className="flex items-baseline gap-1 mb-4">
-                  <span className="text-4xl font-extrabold text-slate-950">₹499</span>
-                  <span className="text-slate-500 text-xs">/ 1 month</span>
+                <h3 className="font-display font-bold text-2xl text-[#131b2e] mb-1.5">1 Month</h3>
+                <p className="text-sm text-slate-500 mb-6">Ideal for quick resume refreshes and active applications.</p>
+                <div className="flex items-baseline gap-1.5 mb-8">
+                  <span className="font-display text-5xl font-extrabold text-[#131b2e]">₹499</span>
+                  <span className="text-slate-500 text-sm">/ 1 month</span>
                 </div>
-                <ul className="space-y-3 text-sm text-slate-600 mb-8">
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> AI Optimization</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> Access All ATS Templates</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> PDF Download</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> Access for 1 month</li>
+                <ul className="space-y-3.5 text-sm text-slate-700 mb-8">
+                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-[#0052FF]" /> AI Optimization</li>
+                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-[#0052FF]" /> Access All ATS Templates</li>
+                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-[#0052FF]" /> PDF Download</li>
+                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-[#0052FF]" /> Access for 1 month</li>
                 </ul>
               </div>
-              <Link href="/pricing" className="w-full text-center py-3 bg-slate-100 hover:bg-slate-200 text-slate-950 rounded-xl font-semibold transition-colors text-sm">
-                Get 1 Month Plan
+              <Link href="/pricing" className="w-full text-center py-3.5 border-2 border-[#0052FF] text-[#0052FF] hover:bg-[#0052FF]/5 rounded-xl font-semibold transition-colors text-sm">
+                Choose 1 Month
               </Link>
             </div>
             
             {/* 3 Months Plan */}
-            <div className="border-2 border-blue-500 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between relative bg-blue-50/20">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-xs font-bold px-3 py-0.5 rounded-full uppercase tracking-wider">
+            <div className="bg-white border-2 border-[#0052FF] rounded-2xl p-8 sm:p-10 ambient-shadow-lg transition-all flex flex-col justify-between relative">
+              <div className="absolute -top-3.5 right-6 bg-[#0052FF] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-md">
                 ⭐ Most Popular
               </div>
               <div>
-                <h3 className="font-bold text-lg text-slate-950 mb-2">3 Months</h3>
-                <div className="flex items-baseline gap-1 mb-4">
-                  <span className="text-4xl font-extrabold text-slate-950">₹699</span>
-                  <span className="text-slate-500 text-xs">/ 3 months</span>
+                <h3 className="font-display font-bold text-2xl text-[#131b2e] mb-1.5">3 Months</h3>
+                <p className="text-sm text-slate-500 mb-6">Best value for comprehensive job hunting and tailoring.</p>
+                <div className="flex items-baseline gap-1.5 mb-8">
+                  <span className="font-display text-5xl font-extrabold text-[#131b2e]">₹699</span>
+                  <span className="text-slate-500 text-sm">/ 3 months</span>
                 </div>
-                <ul className="space-y-3 text-sm text-slate-600 mb-8">
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> AI Optimization</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> Access All ATS Templates</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> PDF Download</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" /> Access for 3 months</li>
+                <ul className="space-y-3.5 text-sm text-slate-700 mb-8">
+                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-[#0052FF]" /> AI Optimization</li>
+                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-[#0052FF]" /> Access All ATS Templates</li>
+                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-[#0052FF]" /> PDF Download</li>
+                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-[#0052FF]" /> Access for 3 months</li>
                 </ul>
               </div>
-              <Link href="/pricing" className="w-full text-center py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold transition-colors text-sm">
-                Get 3 Months Plan
+              <Link href="/pricing" className="w-full text-center py-3.5 bg-[#0052FF] hover:bg-[#003ec7] text-white rounded-xl font-semibold transition-colors text-sm ambient-shadow">
+                Get 3 Months Access
               </Link>
             </div>
           </div>

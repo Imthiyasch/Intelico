@@ -23,24 +23,24 @@ export default function BeforeAfterShowcase() {
   const [inspectIssues, setInspectIssues] = useState(false);
 
   return (
-    <section className="py-20 md:py-24 px-4 bg-white border-t border-slate-100">
+    <section id="ats-transformation" className="py-24 px-4 bg-[#f2f3ff] border-t border-slate-200/60">
       <div className="max-w-6xl mx-auto">
         {/* Section Heading */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-200 bg-blue-50 text-blue-700 text-xs font-semibold tracking-wide mb-4">
+        <div className="text-center mb-14">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0052FF]/10 text-[#0052FF] text-xs font-bold tracking-widest uppercase mb-4">
             <Sparkles className="w-3.5 h-3.5" />
-            Real ATS Transformation
+            ATS Transformation
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight font-display">
-            See the Difference: <span className="text-blue-600">42/100 to 98/100</span>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-[#131b2e] leading-tight font-display tracking-tight">
+            See the Difference: <span className="text-[#0052FF]">42/100 to 98/100</span>
           </h2>
-          <p className="text-slate-600 mt-3 text-base max-w-2xl mx-auto">
+          <p className="text-slate-600 mt-4 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
             Graphic templates with photos, icons, and sidebars silently fail automated screening. Watch how Intellico restructures the exact same candidate into an ATS-ready resume.
           </p>
         </div>
 
         {/* Dark Showcase Window */}
-        <div className="rounded-3xl bg-[#080d1a] border border-slate-800/90 shadow-2xl overflow-hidden relative p-5 sm:p-8 md:p-10">
+        <div className="rounded-3xl bg-[#080d1a] border border-slate-800/90 ambient-shadow-lg overflow-hidden relative p-5 sm:p-8 md:p-10">
           {/* Dotted Background Grid */}
           <div className="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-40 pointer-events-none" />
           <div className="absolute -top-24 -left-24 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />

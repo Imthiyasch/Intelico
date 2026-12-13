@@ -55,14 +55,16 @@ export default function Navbar() {
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled ? "glass border-b border-slate-200 shadow-sm" : "bg-transparent"
+        scrolled
+          ? "bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-sm"
+          : "bg-white/70 backdrop-blur-md border-b border-slate-100/70"
       )}
     >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center">
-          <div className="flex items-center justify-center bg-[#000080] px-3 py-1.5 rounded-lg shadow-sm transition-transform hover:scale-105">
-            <span className="font-display font-bold text-xl tracking-tight">
+          <div className="flex items-center justify-center bg-[#05004c] px-3.5 py-1.5 rounded-full shadow-sm transition-transform hover:scale-105">
+            <span className="font-display font-extrabold text-xl tracking-tight">
               <span className="text-white">Intelli</span>
               <span className="text-[#FF9900]">co</span>
             </span>
@@ -70,16 +72,16 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden md:flex items-center gap-2">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               className={cn(
-                "px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
+                "px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200",
                 pathname === link.href
-                  ? "text-slate-900 bg-slate-100"
-                  : "text-slate-500 hover:text-slate-900 hover:bg-slate-50"
+                  ? "text-[#0052FF] bg-[#0052FF]/10"
+                  : "text-slate-600 hover:text-[#0052FF] hover:bg-slate-50"
               )}
             >
               {link.label}

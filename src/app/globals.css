@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -162,6 +162,14 @@
     background: linear-gradient(90deg, #f8fafc 25%, #f1f5f9 50%, #f8fafc 75%);
     background-size: 200% 100%;
     animation: shimmer 2s linear infinite;
+  }
+
+  .ambient-shadow {
+    box-shadow: 0 24px 48px -12px rgba(0, 82, 255, 0.08), 0 4px 16px -4px rgba(19, 27, 46, 0.04);
+  }
+
+  .ambient-shadow-lg {
+    box-shadow: 0 32px 64px -16px rgba(0, 82, 255, 0.14), 0 8px 24px -6px rgba(19, 27, 46, 0.06);
   }
 
   /* Resume template print styles */
