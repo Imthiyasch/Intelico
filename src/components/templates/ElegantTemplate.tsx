@@ -25,43 +25,47 @@ export function ElegantTemplate({ data }: TemplateProps) {
 
   return (
     <div
-      className="bg-white text-gray-900 w-full p-8 sm:p-10 box-border print-area select-text"
+      className="bg-white text-black w-full p-10 box-border print-area select-text"
       style={{
         fontFamily: "'Times New Roman', 'Georgia', 'Cambria', serif",
         fontSize: "10pt",
-        lineHeight: 1.4,
+        lineHeight: 1.45,
         color: "#000000",
+        WebkitFontSmoothing: "antialiased",
       }}
     >
       {/* Header */}
       <div
         className={`mb-4 ${
-          hasPhoto
-            ? "flex flex-row items-start justify-between gap-4"
-            : ""
+          hasPhoto ? "flex flex-row items-start justify-between gap-6" : ""
         }`}
       >
-        <div className="flex-1">
-          <h1 className="text-[26px] font-bold tracking-normal text-black mb-0.5 leading-tight font-serif">
+        <div className="flex-1 min-w-0">
+          <h1
+            className="text-[26px] font-bold tracking-normal text-black mb-1 leading-tight"
+            style={{ fontFamily: "'Times New Roman', 'Georgia', serif" }}
+          >
             {personalInfo.name || "Your Name"}
           </h1>
 
           {(data.jobRole || personalInfo.name) && (
-            <div className="text-[13.5px] font-normal text-gray-900 mb-2 font-serif">
+            <div className="text-[13.5px] font-normal text-gray-900 mb-2 leading-snug">
               {data.jobRole || "Professional Title"}
             </div>
           )}
 
-          <div className="text-[11.5px] text-gray-900 space-y-0.5 leading-normal">
+          <div className="text-[11.5px] text-gray-900 space-y-0.5 leading-[1.45]">
             {(personalInfo.phone || personalInfo.email) && (
-              <div className="flex flex-wrap items-center gap-x-1.5">
+              <div>
                 {personalInfo.phone && (
                   <span>
                     <strong className="font-bold text-black">Phone:</strong>{" "}
                     {personalInfo.phone}
                   </span>
                 )}
-                {personalInfo.phone && personalInfo.email && <span className="text-gray-400">|</span>}
+                {personalInfo.phone && personalInfo.email && (
+                  <span className="text-gray-400 mx-2">|</span>
+                )}
                 {personalInfo.email && (
                   <span>
                     <strong className="font-bold text-black">Email:</strong>{" "}
@@ -77,14 +81,16 @@ export function ElegantTemplate({ data }: TemplateProps) {
             )}
 
             {(personalInfo.location || personalInfo.nationality) && (
-              <div className="flex flex-wrap items-center gap-x-1.5">
+              <div>
                 {personalInfo.location && (
                   <span>
                     <strong className="font-bold text-black">Location:</strong>{" "}
                     {personalInfo.location}
                   </span>
                 )}
-                {personalInfo.location && personalInfo.nationality && <span className="text-gray-400">|</span>}
+                {personalInfo.location && personalInfo.nationality && (
+                  <span className="text-gray-400 mx-2">|</span>
+                )}
                 {personalInfo.nationality && (
                   <span>
                     <strong className="font-bold text-black">Nationality:</strong>{" "}
@@ -132,13 +138,21 @@ export function ElegantTemplate({ data }: TemplateProps) {
           </div>
         </div>
 
-        {/* Profile Photo */}
+        {/* Profile Photo — backgroundImage prevents aspect-ratio distortion in html2canvas */}
         {hasPhoto && (
-          <div className="flex-shrink-0 self-start pt-1">
-            <img
-              src={personalInfo.photo}
-              alt={personalInfo.name || "Profile"}
-              className="w-[88px] h-[88px] sm:w-[96px] sm:h-[96px] rounded-full object-cover border border-gray-900"
+          <div className="flex-shrink-0 pt-0.5">
+            <div
+              role="img"
+              aria-label={personalInfo.name || "Profile"}
+              className="rounded-full border border-gray-900"
+              style={{
+                width: "92px",
+                height: "92px",
+                backgroundImage: `url("${personalInfo.photo}")`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+              }}
             />
           </div>
         )}
@@ -147,7 +161,7 @@ export function ElegantTemplate({ data }: TemplateProps) {
       {/* Professional Summary */}
       {summary && (
         <ElegantSection title="PROFESSIONAL SUMMARY">
-          <p className="text-[11.5px] text-gray-950 leading-[1.45] text-justify">
+          <p className="text-[11.5px] text-gray-950 leading-[1.45] text-left">
             {summary}
           </p>
         </ElegantSection>
@@ -158,10 +172,7 @@ export function ElegantTemplate({ data }: TemplateProps) {
         <ElegantSection title="CORE SKILLS">
           <div className="grid grid-cols-2 gap-x-8 gap-y-1 text-[11.5px]">
             {skills.map((skill, idx) => (
-              <div key={idx} className="flex items-start">
-                <span className="text-black font-bold mr-2 select-none leading-none mt-0.5 text-[11px]">•</span>
-                <span className="text-gray-950 leading-tight">{skill}</span>
-              </div>
+              <BulletRow key={idx}>{skill}</BulletRow>
             ))}
           </div>
         </ElegantSection>
@@ -172,24 +183,21 @@ export function ElegantTemplate({ data }: TemplateProps) {
         <ElegantSection title="CERTIFICATION">
           <div className="space-y-2 text-[11.5px]">
             {certifications.map((cert) => (
-              <div key={cert.id} className="flex items-start">
-                <span className="text-black font-bold mr-2 select-none leading-none mt-0.5 text-[11px]">•</span>
-                <div className="flex-1">
-                  <div className="font-bold text-black leading-tight">
-                    {cert.name}
-                    {cert.date && (
-                      <span className="font-bold text-black ml-1">
-                        | {cert.date}
-                      </span>
-                    )}
-                  </div>
-                  {cert.issuer && (
-                    <div className="text-gray-900 text-[11px] mt-0.5 leading-tight">
-                      {cert.issuer}
-                    </div>
+              <BulletRow key={cert.id}>
+                <div className="font-bold text-black leading-[1.4]">
+                  {cert.name}
+                  {cert.date && (
+                    <span className="font-normal text-gray-800 ml-1.5">
+                      | {cert.date}
+                    </span>
                   )}
                 </div>
-              </div>
+                {cert.issuer && (
+                  <div className="text-gray-900 text-[11px] mt-0.5 leading-[1.35]">
+                    {cert.issuer}
+                  </div>
+                )}
+              </BulletRow>
             ))}
           </div>
         </ElegantSection>
@@ -198,31 +206,30 @@ export function ElegantTemplate({ data }: TemplateProps) {
       {/* Professional Experience */}
       {experience.length > 0 && (
         <ElegantSection title="PROFESSIONAL EXPERIENCE">
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             {experience.map((exp) => (
               <div key={exp.id} className="text-[11.5px]">
-                <div className="font-bold text-black text-[12px] flex flex-wrap items-baseline justify-between leading-tight">
-                  <span>{exp.role}</span>
+                <div className="flex items-start justify-between gap-4 leading-[1.35]">
+                  <span className="font-bold text-black text-[12px]">
+                    {exp.role}
+                  </span>
                   {(exp.startDate || exp.endDate) && (
-                    <span className="font-bold text-black text-[11.5px]">
-                      | {formatDate(exp.startDate)} –{" "}
+                    <span className="font-bold text-black text-[11px] flex-shrink-0 text-right">
+                      {formatDate(exp.startDate)} –{" "}
                       {exp.current ? "Present" : formatDate(exp.endDate)}
                     </span>
                   )}
                 </div>
                 {exp.company && (
-                  <div className="text-[11px] text-gray-900 mb-1 leading-tight">
+                  <div className="text-[11px] text-gray-900 italic mb-1.5 leading-[1.35]">
                     {exp.company}
                   </div>
                 )}
-                <ul className="space-y-1 pl-0">
+                <div className="space-y-1">
                   {exp.bullets.filter(Boolean).map((b, i) => (
-                    <li key={i} className="flex items-start text-gray-950 leading-[1.4]">
-                      <span className="text-black font-bold mr-2 select-none leading-none mt-1 text-[10px]">•</span>
-                      <span>{b}</span>
-                    </li>
+                    <BulletRow key={i}>{b}</BulletRow>
                   ))}
-                </ul>
+                </div>
               </div>
             ))}
           </div>
@@ -234,27 +241,26 @@ export function ElegantTemplate({ data }: TemplateProps) {
         <ElegantSection title="EDUCATION">
           <div className="space-y-2 text-[11.5px]">
             {education.map((edu) => (
-              <div key={edu.id} className="flex items-start">
-                <span className="text-black font-bold mr-2 select-none leading-none mt-0.5 text-[11px]">•</span>
-                <div className="flex-1">
-                  <div className="font-bold text-black leading-tight">
+              <BulletRow key={edu.id}>
+                <div className="flex items-start justify-between gap-4 leading-[1.35]">
+                  <span className="font-bold text-black">
                     {edu.degree}
                     {edu.field ? ` in ${edu.field}` : ""}
-                    {(edu.startYear || edu.endYear) && (
-                      <span className="font-bold text-black ml-1">
-                        | {edu.startYear ? `${edu.startYear} – ` : ""}
-                        {edu.endYear || ""}
-                      </span>
-                    )}
-                  </div>
-                  {edu.institution && (
-                    <div className="text-gray-900 text-[11px] mt-0.5 leading-tight">
-                      {edu.institution}
-                      {edu.gpa ? ` · GPA: ${edu.gpa}` : ""}
-                    </div>
+                  </span>
+                  {(edu.startYear || edu.endYear) && (
+                    <span className="font-bold text-black text-[11px] flex-shrink-0 text-right">
+                      {edu.startYear ? `${edu.startYear} – ` : ""}
+                      {edu.endYear || ""}
+                    </span>
                   )}
                 </div>
-              </div>
+                {edu.institution && (
+                  <div className="text-gray-900 text-[11px] mt-0.5 leading-[1.35]">
+                    {edu.institution}
+                    {edu.gpa ? ` · GPA: ${edu.gpa}` : ""}
+                  </div>
+                )}
+              </BulletRow>
             ))}
           </div>
         </ElegantSection>
@@ -265,37 +271,34 @@ export function ElegantTemplate({ data }: TemplateProps) {
         <ElegantSection title="PROJECTS">
           <div className="space-y-2 text-[11.5px]">
             {projects.map((proj) => (
-              <div key={proj.id} className="flex items-start">
-                <span className="text-black font-bold mr-2 select-none leading-none mt-0.5 text-[11px]">•</span>
-                <div className="flex-1">
-                  <div className="flex items-baseline justify-between leading-tight">
-                    <span className="font-bold text-black">
-                      {proj.link ? (
-                        <a
-                          href={proj.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-blue-700 hover:underline"
-                        >
-                          {proj.name}
-                        </a>
-                      ) : (
-                        proj.name
-                      )}
-                    </span>
-                    {proj.technologies && proj.technologies.length > 0 && (
-                      <span className="text-[11px] text-gray-700 italic">
-                        {proj.technologies.join(", ")}
-                      </span>
+              <BulletRow key={proj.id}>
+                <div className="flex items-start justify-between gap-4 leading-[1.35]">
+                  <span className="font-bold text-black">
+                    {proj.link ? (
+                      <a
+                        href={proj.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-700 hover:underline"
+                      >
+                        {proj.name}
+                      </a>
+                    ) : (
+                      proj.name
                     )}
-                  </div>
-                  {proj.description && (
-                    <p className="text-[11px] text-gray-950 mt-0.5 leading-normal">
-                      {proj.description}
-                    </p>
+                  </span>
+                  {proj.technologies && proj.technologies.length > 0 && (
+                    <span className="text-[11px] text-gray-700 italic flex-shrink-0 text-right">
+                      {proj.technologies.join(", ")}
+                    </span>
                   )}
                 </div>
-              </div>
+                {proj.description && (
+                  <p className="text-[11px] text-gray-950 mt-0.5 leading-[1.4]">
+                    {proj.description}
+                  </p>
+                )}
+              </BulletRow>
             ))}
           </div>
         </ElegantSection>
@@ -304,9 +307,8 @@ export function ElegantTemplate({ data }: TemplateProps) {
       {/* Technical Skills */}
       {tools.length > 0 && (
         <ElegantSection title="TECHNICAL SKILLS">
-          <div className="flex items-start text-[11.5px]">
-            <span className="text-black font-bold mr-2 select-none leading-none mt-0.5 text-[11px]">•</span>
-            <span className="text-gray-950 leading-tight">{tools.join(", ")}</span>
+          <div className="text-[11.5px]">
+            <BulletRow>{tools.join(", ")}</BulletRow>
           </div>
         </ElegantSection>
       )}
@@ -316,10 +318,7 @@ export function ElegantTemplate({ data }: TemplateProps) {
         <ElegantSection title="LANGUAGES">
           <div className="grid grid-cols-2 gap-x-8 gap-y-1 text-[11.5px]">
             {languages.map((lang, idx) => (
-              <div key={idx} className="flex items-start">
-                <span className="text-black font-bold mr-2 select-none leading-none mt-0.5 text-[11px]">•</span>
-                <span className="text-gray-950 leading-tight">{lang}</span>
-              </div>
+              <BulletRow key={idx}>{lang}</BulletRow>
             ))}
           </div>
         </ElegantSection>
@@ -328,14 +327,11 @@ export function ElegantTemplate({ data }: TemplateProps) {
       {/* Achievements */}
       {achievements.length > 0 && (
         <ElegantSection title="ACHIEVEMENTS">
-          <ul className="space-y-1 pl-0 text-[11.5px]">
+          <div className="space-y-1 text-[11.5px]">
             {achievements.map((ach, idx) => (
-              <li key={idx} className="flex items-start text-gray-950 leading-snug">
-                <span className="text-black font-bold mr-2 select-none leading-none mt-1 text-[10px]">•</span>
-                <span>{ach}</span>
-              </li>
+              <BulletRow key={idx}>{ach}</BulletRow>
             ))}
-          </ul>
+          </div>
         </ElegantSection>
       )}
 
@@ -344,28 +340,22 @@ export function ElegantTemplate({ data }: TemplateProps) {
         personalInfo.visaStatus ||
         personalInfo.nationality) && (
         <ElegantSection title="PERSONAL DETAILS">
-          <div className="space-y-1 text-[11.5px] text-gray-950">
+          <div className="space-y-1 text-[11.5px] text-gray-950 leading-[1.45]">
             {personalInfo.dateOfBirth && (
               <div>
-                <span className="font-bold text-black">
-                  Date of Birth:
-                </span>{" "}
+                <span className="font-bold text-black">Date of Birth:</span>{" "}
                 {personalInfo.dateOfBirth}
               </div>
             )}
             {personalInfo.nationality && (
               <div>
-                <span className="font-bold text-black">
-                  Nationality:
-                </span>{" "}
+                <span className="font-bold text-black">Nationality:</span>{" "}
                 {personalInfo.nationality}
               </div>
             )}
             {personalInfo.visaStatus && (
               <div>
-                <span className="font-bold text-black">
-                  Visa Status:
-                </span>{" "}
+                <span className="font-bold text-black">Visa Status:</span>{" "}
                 {personalInfo.visaStatus}
               </div>
             )}
@@ -376,9 +366,25 @@ export function ElegantTemplate({ data }: TemplateProps) {
       {/* References */}
       {references && (
         <ElegantSection title="REFERENCES">
-          <p className="text-[11.5px] text-gray-950 leading-normal">{references}</p>
+          <p className="text-[11.5px] text-gray-950 leading-[1.45]">
+            {references}
+          </p>
         </ElegantSection>
       )}
+    </div>
+  );
+}
+
+function BulletRow({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-start text-gray-950 leading-[1.45]">
+      <span
+        className="text-black font-bold flex-shrink-0 select-none"
+        style={{ width: "14px", lineHeight: "1.45" }}
+      >
+        •
+      </span>
+      <div className="flex-1 min-w-0 leading-[1.45]">{children}</div>
     </div>
   );
 }
@@ -391,12 +397,18 @@ function ElegantSection({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mb-3.5">
-      <div className="font-serif font-bold text-black text-[12px] sm:text-[12.5px] tracking-wider uppercase border-b border-black pb-0.5 mb-2">
+    <div className="mb-4">
+      <div
+        className="font-bold text-black text-[12px] tracking-wider uppercase leading-snug"
+        style={{ fontFamily: "'Times New Roman', 'Georgia', serif" }}
+      >
         {title}
       </div>
+      <div
+        className="w-full mt-1 mb-2"
+        style={{ height: "1px", backgroundColor: "#000000" }}
+      />
       <div>{children}</div>
     </div>
   );
 }
-

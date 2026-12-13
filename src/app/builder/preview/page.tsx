@@ -107,6 +107,9 @@ export default function PreviewPage() {
     if (!previewRef.current) return;
     setDownloadingPdf(true);
     try {
+      if (typeof document !== "undefined" && document.fonts?.ready) {
+        await document.fonts.ready;
+      }
       const html2canvas = (await import("html2canvas")).default;
       const jsPDF = (await import("jspdf")).default;
       const canvas = await html2canvas(previewRef.current, {
@@ -114,6 +117,10 @@ export default function PreviewPage() {
         useCORS: true,
         backgroundColor: "#ffffff",
         logging: false,
+        width: 794,
+        windowWidth: 1200,
+        scrollX: 0,
+        scrollY: 0,
       });
       const imgData = canvas.toDataURL("image/jpeg", 0.95);
       const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
